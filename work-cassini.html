@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cascAId — CASSINI Hackathon · Nicola Dell'Avvocato</title>
+<meta name="description" content="HCK.01 — cascAId: a decision-support prototype built at the 12th CASSINI Hackathon that predicts cascading failures of essential services and routes aid around GNSS spoofing, on Copernicus, Galileo OSNMA and Kinéis satellite data.">
+<meta property="og:title" content="cascAId — predict the cascade, protect the lifeline">
+<meta property="og:description" content="12th CASSINI Hackathon — crisis-response decision support on European space data.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/favicon-180.png">
+<meta name="theme-color" content="#00131C">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html" aria-label="Nicola Dell'Avvocato — home"><img class="brandmark" src="images/logo.png" alt="" width="600" height="491" decoding="async"></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <div class="nav-item has-drop">
+        <button type="button" class="drop-trigger" aria-haspopup="true" aria-expanded="false">live <span class="caret" aria-hidden="true"></span></button>
+        <div class="dropdown" role="menu">
+          <a role="menuitem" href="live.html#iss">ISS Live Tracker</a>
+          <a role="menuitem" href="live.html#launch">Next Launch</a>
+          <a role="menuitem" href="live.html#crew">Who's in Space</a>
+          <a role="menuitem" href="live.html#asteroids">Near-Earth Asteroids</a>
+          <a role="menuitem" href="live.html#weather">Space Weather</a>
+          <a role="menuitem" href="live.html#apod">Picture of the Day</a>
+          <a role="menuitem" href="live.html#epic">Earth from Space</a>
+          <a role="menuitem" href="live.html#sat">Satellite Tracker</a>
+          <a role="menuitem" href="live.html#copernicus">Air Quality Map</a>
+          <a role="menuitem" class="drop-all" href="live.html">All feeds →</a>
+        </div>
+      </div>
+      <div class="nav-item has-drop">
+        <button type="button" class="drop-trigger" aria-haspopup="true" aria-expanded="false">work <span class="caret" aria-hidden="true"></span></button>
+        <div class="dropdown" role="menu">
+          <a role="menuitem" href="work-f450.html">F450 · AI Mission Interface</a>
+          <a role="menuitem" class="active" aria-current="page" href="work-cassini.html">cascAId · CASSINI Hackathon</a>
+          <a role="menuitem" href="work-fbg.html">FBG · CFRP Thesis</a>
+          <a role="menuitem" class="drop-all" href="index.html#work">All work →</a>
+        </div>
+      </div>
+      <a href="timeline.html">timeline</a>
+      <a href="archive.html">archive</a>
+      <a href="index.html#contact">contact</a>
+    </nav>
+    <div class="nav-right"><span class="dot"></span>OPEN TO ROLES · 2026</div>
+    <button class="nav-toggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ PROJECT HERO ============ -->
+<section class="proj-hero kourou">
+  <div class="container">
+    <a class="breadcrumb" href="index.html#work">← All work</a>
+    <div class="desig">HCK.01</div>
+    <h1>cascAId — Predict the cascade, protect the lifeline</h1>
+    <p class="pmeta">12th CASSINI Hackathon · EU Space for Peace and Resilience · 27–29 November 2026</p>
+    <div class="toolset">
+      <span>Copernicus</span><span>Galileo OSNMA</span><span>Kinéis IoT</span><span>Graph neural network</span><span>A* routing</span><span>Python</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KEY FIGURES ============ -->
+<section class="statstrip bg-deployer">
+  <div class="container">
+    <div class="stats">
+      <div class="stat reveal"><div class="sv" data-count="48" data-suffix=" h">48 h</div><div class="sl">from blank page to working demo</div></div>
+      <div class="stat reveal"><div class="sv" data-count="37">37</div><div class="sl">assets in the dependency graph</div></div>
+      <div class="stat reveal"><div class="sv" data-count="6" data-suffix=" h">6 h</div><div class="sl">forecast horizon, computed in seconds</div></div>
+      <div class="stat reveal"><div class="sv" data-count="23">23</div><div class="sl">bytes per satellite telemetry packet</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT BODY ============ -->
+<section class="proj-body bg-qarman">
+  <div class="container proj-grid">
+    <article class="proj-main">
+      <p class="lead reveal">When a city goes dark, which essential service fails <em>next</em> — and how do you get help there when the mobile network is down and the GPS is being spoofed? <strong>cascAId</strong> is the decision-support prototype we built over the hackathon weekend to answer both questions from European space data.</p>
+
+      <div class="figgrid one reveal">
+        <figure class="fig video">
+          <video controls preload="none" playsinline poster="images/cassini/poster.jpg" width="1280" height="720">
+            <source src="images/cassini/demo.mp4" type="video/mp4">
+            Your browser cannot play this video.
+          </video>
+          <figcaption>The 40-second pitch sequence: the Kakhovka flood seen by Sentinel-2, one substation failing, and the cascade travelling through the dependency network over the following six hours.</figcaption>
+        </figure>
+      </div>
+
+      <h2 class="reveal"><span class="hx">01</span> The problem: nobody sees the whole chain</h2>
+      <p class="reveal">In a crisis, responders work in what the field calls a <strong>DDIL</strong> environment — denied, degraded, intermittent, limited. The utilities' SCADA systems die with the power and the antennas they depend on. Each operator sees only its own network: the electricity company does not know which water pumps its substation feeds, and the hospital does not know how long before its district loses water. Meanwhile GNSS jamming and spoofing make a standard navigator unsafe for a convoy.</p>
+      <p class="reveal">The consequence is that the information needed to decide arrives late, in fragments, through chat messages. The question the prototype attacks is not <em>what has broken</em>, but <em>what breaks next, and in what order to act</em>.</p>
+
+      <h2 class="reveal"><span class="hx">02</span> The case study: Kherson, June 2023</h2>
+      <p class="reveal">We built everything around a real event: the destruction of the Kakhovka dam on 6 June 2023, which flooded Kherson and the left bank of the Dnipro. The flood extent is not invented — it comes from <strong>Copernicus Sentinel-2</strong> scenes from 3 and 13 June 2023, with a Sentinel-1 radar fusion for the areas under cloud; facility positions and the road network come from OpenStreetMap.</p>
+      <div class="figgrid two reveal">
+        <figure class="fig"><img src="images/cassini/flood.jpg" alt="Flood extent over Kherson derived from Copernicus Sentinel-2, with facility positions" loading="lazy" width="1400" height="875">
+          <figcaption>Observed flood extent from Sentinel-2, with the facilities of the scenario.</figcaption></figure>
+        <figure class="fig"><img src="images/cassini/domino.jpg" alt="The cascade map: facilities turning critical as the failure propagates" loading="lazy" width="1400" height="875">
+          <figcaption>The cascade: green holding, red out of service as the failure propagates.</figcaption></figure>
+      </div>
+      <div class="callout reveal">
+        <div class="lab">Where the line is drawn</div>
+        <p>Every value in the prototype is labelled <strong>observed</strong>, <strong>inferred</strong> or <strong>simulated</strong>. The dependencies between real facilities are simulated deliberately, under the EU Dual-Use Regulation 2021/821: the project maps no real SCADA topology and documents no real plant's vulnerability.</p>
+      </div>
+
+      <h2 class="reveal"><span class="hx">03</span> Four layers, from orbit to the driver's tablet</h2>
+      <p class="reveal"><strong>Observation.</strong> Sentinel-1 and Sentinel-2 through the Copernicus Data Space give the wide-area damage picture. Alongside them, an OSINT pipeline reads public Telegram channels and the GDELT press archive through a local classifier — sentence-transformers, no large language model, no external API — which keeps only place, type of failure and severity, discarding personal data at the source.</p>
+      <p class="reveal"><strong>Authenticated ground truth.</strong> A <strong>Kinéis</strong> IoT packet of 23 bytes leaves a substation or a hospital generator by satellite the moment it stops, and still arrives when every terrestrial network is down. Vehicle positions are authenticated with <strong>Galileo OSNMA</strong>, with a Doppler cross-check that catches the replay attacks OSNMA alone cannot see.</p>
+      <p class="reveal"><strong>The engine.</strong> A geographic-functional graph propagates failure across networks: substation stops → pump loses power → districts lose water → hospital on generator with a known endurance. Triage ranks by remaining autonomy. A prototype <strong>graph neural network</strong> estimates the probability and timing of the next failures; on a simulated network of 37 assets it forecasts six hours ahead in seconds, and on our test scenarios it stays within about one point of a Monte Carlo baseline.</p>
+      <p class="reveal"><strong>Routing and interface.</strong> An A* search over the OpenStreetMap network weights each road by flood damage, OSINT reports, active spoofing areas and <em>dark zones</em> — areas with no recent signal, penalised so the system is not fooled by silence. On the demo scenario the safe route reaches the hospital in 16 minutes with roughly half the spoofing exposure of the shortest path. The dispatch order goes back to the vehicle as a 12-byte downlink.</p>
+      <div class="figgrid one reveal">
+        <figure class="fig"><img src="images/cassini/routing.jpg" alt="Comparison between the shortest route and the risk-weighted A* route" loading="lazy" width="1400" height="875">
+          <figcaption>Shortest route against the risk-weighted route: the detour avoids flooded roads and the spoofing area.</figcaption></figure>
+      </div>
+
+      <h2 class="reveal"><span class="hx">04</span> What the prototype actually does</h2>
+      <ul class="reveal">
+        <li>Takes a 23-byte satellite packet reporting that a substation has stopped.</li>
+        <li>Propagates the consequences through the dependency graph and cross-checks them against anonymised OSINT reports.</li>
+        <li>Ranks what to rescue first by remaining autonomy — in the demo, a hospital with 240 minutes of generator fuel.</li>
+        <li>Computes a route that avoids flooded roads, blocked bridges and spoofing areas, and sends it to the vehicle in 12 bytes.</li>
+        <li>Rejects spoofed positions along the way through Galileo OSNMA and the Kinéis Doppler check.</li>
+      </ul>
+      <p class="reveal">On the demo scenario, securing the two assets the ranking puts first cuts expected disruption by about a third — which is the whole point of forecasting a cascade rather than reacting to it.</p>
+
+      <h2 class="reveal"><span class="hx">05</span> Constraints we designed around</h2>
+      <p class="reveal">A crisis tool that nobody is allowed to deploy is worthless, so the regulatory limits shaped the architecture rather than being bolted on at the end. Under the <strong>EU AI Act</strong> the system proposes priorities and routes and a human signs them off; it commands no plant and gives no instructions to civilians. Under <strong>GDPR</strong> the OSINT layer passed to the engine carries no text, no links and no identifiers. Under the <strong>Dual-Use Regulation</strong> the dependency network is simulated. Every weight and threshold sits in a configuration file with its justification written next to it, so a judge — or an operator — can argue with the numbers.</p>
+
+      <h2 class="reveal"><span class="hx">06</span> Where it would go next</h2>
+      <p class="reveal">The honest limits are clear: the dependency network is simulated, the graph neural network is a prototype trained on simulations, and satellite reception is reproduced in the demo rather than flown. The natural continuations are a trained network on historical series, multi-vehicle assignment, a real Galileo OSNMA receiver on board, field reception through the Kinéis platform, and migration of the telemetry towards <strong>IRIS²</strong>. The same platform works in peacetime — summer blackouts, floods, continuity of critical data centres under NIS2 and CER — which is what would make it something other than a hackathon demo.</p>
+      <p class="muted reveal">Built in 48 hours for Challenge #2 of the 12th CASSINI Hackathon. Satellite imagery: Copernicus Sentinel-2, June 2023. Base map: OpenStreetMap contributors.</p>
+    </article>
+
+    <aside class="proj-aside">
+      <div class="spec-block reveal">
+        <div class="spec-top"><span>SPECIFICATION</span><span>HCK.01</span></div>
+        <dl>
+          <div><dt>Event</dt><dd>CASSINI Hackathon</dd></div>
+          <div><dt>Edition</dt><dd>12th · Nov 2026</dd></div>
+          <div><dt>Challenge</dt><dd>Crisis response</dd></div>
+          <div><dt>Scenario</dt><dd>Kherson, Jun 2023</dd></div>
+          <div><dt>EO data</dt><dd>Sentinel-1/2</dd></div>
+          <div><dt>PNT</dt><dd>Galileo OSNMA</dd></div>
+          <div><dt>Telemetry</dt><dd>Kinéis IoT</dd></div>
+          <div><dt>Engine</dt><dd>Graph + GNN</dd></div>
+          <div><dt>Routing</dt><dd>A* on OSMnx</dd></div>
+          <div><dt>Stack</dt><dd>Python · FastAPI</dd></div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+
+  <div class="container">
+    <nav class="proj-nav" aria-label="Project navigation">
+      <a class="pn" href="index.html#work">
+        <div class="k">Back</div>
+        <div class="t">← All work</div>
+      </a>
+      <a class="pn next" href="work-fbg.html">
+        <div class="k">Next · PRJ.01</div>
+        <div class="t">FBG · CFRP Thesis →</div>
+      </a>
+    </nav>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container foot-inner">
+    <span>© <span data-year>2026</span> Nicola Dell'Avvocato</span>
+    <span>Mission Analysis // Space &amp; Defence</span>
+    <span class="credits">Section imagery: NASA · ESA · <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">Wikimedia Commons</a></span>
+    <span><a href="archive.html" style="color:var(--accent);text-decoration:none;">Newsletter archive</a></span>
+  </div>
+</footer>
+
+<!-- ============ FLOATING QUICK-CONTACT DOCK ============ -->
+<nav class="dock" aria-label="Quick contact">
+  <a href="https://wa.me/393314380217" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <span class="lbl">WhatsApp</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.4-5.6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.1-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3a2.7 2.7 0 0 0-.8 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.7 1.6.6 2.2.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.2Z"/></svg>
+  </a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nicoladellavvocato@gmail.com&amp;su=Hello%20Nicola" target="_blank" rel="noopener" aria-label="Gmail">
+    <span class="lbl">Gmail</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 6l9 7 9-7"/></svg>
+  </a>
+  <a href="https://instagram.com/nic.avv" target="_blank" rel="noopener" aria-label="Instagram">
+    <span class="lbl">Instagram</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+  </a>
+</nav>
+
+<script src="main.js" defer></script>
+</body>
+</html>
