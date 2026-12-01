@@ -90,12 +90,16 @@ export const media: Record<string, MediaItem> = {
   },
   // Thesis chapter ("Light inside the laminate"). Right third is empty black: put the headline there.
   // Source is 2048 px wide, so the 2400 file is upscaled ~17% (soft fibre tips are inherent to the photo).
-  fbg: {
-    src: 'media/fbg-2400.webp',
-    srcSmall: 'media/fbg-1200.webp',
-    alt: 'A bundle of optical fibres glowing blue in the dark, light escaping from hundreds of fibre tips.',
-    creditId: 'commons-led-glasfaser',
-    focal: '35% 50%',
+  // Thesis chapter (CFRP): glossy carbon-fibre rotor blades with raking light on black (Mars helicopter flight model
+  // in a vacuum chamber). Calmest area is the dark upper-right; the hub sits centre-left.
+  // Erasmus research (3D-printed metamaterials for aeroelastic applications): a morphing wing built from lattice
+  // building blocks, in a dark wind-tunnel test section with a blue-lit flow conditioner behind. Small NASA mark on the wing nose.
+  metamaterial: {
+    src: 'media/metamaterial-2400.webp',
+    srcSmall: 'media/metamaterial-1200.webp',
+    alt: 'A swept wing assembled from repeating lattice cells, mounted in a dark wind-tunnel test section with blue light glowing at the far end.',
+    creditId: 'nasa-LRC-2017-B701_P-01803',
+    focal: '50% 60%',
   },
   // Alternative for the thesis chapter: sharp carbon-fibre twill on a loom (busy frame, no empty third).
   fbgAlt: {

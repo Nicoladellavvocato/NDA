@@ -71,17 +71,17 @@ export const credits: Record<string, Credit> = {
     licence: 'Public domain (NASA)',
     source: 'https://images.nasa.gov/details/NHQ202211160203',
   },
-  'commons-led-glasfaser': {
-    title: 'LED beleuchtetes Glasfaser Bündel (LED-lit optical fibre bundle), cropped',
-    author: 'Oliver Deisenroth (Wikimedia Commons)',
-    licence: 'CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)',
-    source: 'https://commons.wikimedia.org/wiki/File:LED_Glasfaser.jpg',
-  },
   'commons-carbon-fibre-weave': {
     title: 'Carbon fibre weave (cropped)',
     author: 'Christine Twigg (Wikimedia Commons)',
     licence: 'CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)',
     source: 'https://commons.wikimedia.org/wiki/File:Carbon_fibre_weave.jpg',
+  },
+  'nasa-LRC-2017-B701_P-01803': {
+    title: 'MADCAT (Mission Adaptive Digital Composite Aerostructure Technologies) model in the 14x22 Foot Subsonic Tunnel, NASA Langley (cropped)',
+    author: 'NASA / Harlen Capen',
+    licence: 'Public domain (NASA)',
+    source: 'https://images.nasa.gov/details/LRC-2017-B701_P-01803',
   },
   'webb-cosmic-cliffs': {
     title: "NASA's Webb Reveals Cosmic Cliffs, Glittering Landscape of Star Birth (NIRCam, Carina Nebula)",

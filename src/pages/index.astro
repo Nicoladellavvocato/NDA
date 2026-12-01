@@ -60,6 +60,7 @@ const bg = (key: string) => `--m:url(${asset(media[key].src)})`;
     <a href="#ch-cassini"><span>CASSINI</span><i></i></a>
     <a href="#ch-fbg"><span>Thesis</span><i></i></a>
     <a href="#ch-f450"><span>F450</span><i></i></a>
+    <a href="#ch-meta"><span>Metamaterials</span><i></i></a>
     <a href="#ch-leonardo"><span>Leonardo · next</span><i></i></a>
   </nav>
 
@@ -92,28 +93,19 @@ const bg = (key: string) => `--m:url(${asset(media[key].src)})`;
     <p>Design and build of an F450-class quadcopter with additively manufactured structural parts (airframe, avionics and software), with an <strong>AI chat interface</strong> that translates natural-language input into autonomous mission configurations.</p>
   </Chapter>
 
-  <Chapter id="ch-leonardo" align="right" caption="Illustrative image · anechoic test chamber · NASA" index="05" desig="CHL.01" title="Signatures, simulated and tested"
+  <Chapter id="ch-meta" align="right" caption="Illustrative image · lattice-cell wing in a wind tunnel · NASA" index="05" desig="RES.01" title="Metamaterials for aeroelasticity"
+    meta="Erasmus+ research · Universidade da Coruña, Ferrol · Feb – May 2026"
+    tools={['DMA', 'Metamaterials', 'Additive manufacturing', 'Aeroelasticity']}
+    media={media.metamaterial} figure={{ big: 'DMA', lab: 'damping vs frequency' }}>
+    <p>Research for aeroelastic applications: I characterised <strong>additively manufactured metamaterial</strong> specimens on a dynamic mechanical analysis (<strong>DMA</strong>) machine, measuring their damping response as a function of frequency.</p>
+  </Chapter>
+  <Chapter id="ch-leonardo" caption="Illustrative image · anechoic test chamber · NASA" index="06" desig="CHL.01" title="Signatures, simulated and tested"
     meta="Challenge@PoliTO by Leonardo · Feb – Jun 2027" role="Selected"
     media={M.leonardo} figure={{ big: '2027', lab: 'upcoming · Leonardo' }}>
     <p>Selected for a multidisciplinary, company-led challenge on the analysis and optimisation of <strong>electromagnetic and thermal signatures</strong> in complex physical systems: development and validation of numerical models, experimental testing techniques and innovative material solutions.</p>
   </Chapter>
 </div>
 
-<!-- ============ ALSO ============ -->
-<section class="block" id="research" style="padding-top:72px;padding-bottom:24px;">
-  <div class="container">
-    <div class="record static slim reveal" data-tags="structures">
-      <div class="desig">RES.01</div>
-      <div>
-        <h3>Dynamic Characterisation of 3D-Printed Metamaterials <span class="go">(Erasmus project)</span></h3>
-        <div class="meta">ERASMUS+ · UNIVERSIDADE DA CORUÑA · FERROL · FEB – MAY 2026</div>
-        <p>Research for aeroelastic applications: I characterised additively manufactured metamaterial specimens on a dynamic mechanical analysis (DMA) machine, measuring their damping response as a function of frequency.</p>
-        <div class="toolset"><span>DMA</span><span>Metamaterials</span><span>Additive manufacturing</span><span>Aeroelasticity</span></div>
-      </div>
-      <div class="metric"><div class="big">DMA</div><div class="lab">damping vs frequency</div></div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ PROFILE ============ -->
 <section class="block bg-media" id="profile" style={bg('deepspace')}>
