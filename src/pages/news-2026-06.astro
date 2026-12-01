@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+// NEWSLETTER ISSUE TEMPLATE
+// To publish a new issue: duplicate this file (e.g. news-2026-07.astro),
+// change the title/date/content below, then add a matching <a class="issue">
+// card at the TOP of the list in archive.astro pointing to news-2026-07.html.
+---
+<Base
+  title={"Issue 01 — Liftoff · Mission Updates · Nicola Dell'Avvocato"}
+  description={"Mission Updates, Issue 01 — why this newsletter exists, the ISS live tracker goes online, and what's next in mission analysis."}
+  ogType={"article"}
+>
+
+<!-- ============ HERO ============ -->
+<section class="proj-hero webb">
+  <div class="container">
+    <a class="breadcrumb" href="archive.html">← All issues</a>
+    <div class="desig">MISSION UPDATES · ISSUE 01 · JUN 2026</div>
+    <h1>Liftoff.</h1>
+    <p class="pmeta">Why this newsletter exists, the ISS tracker goes online, and what's next.</p>
+  </div>
+</section>
+
+<!-- ============ ISSUE BODY ============ -->
+<section class="proj-body bg-qarman">
+  <div class="container" style="max-width:760px;margin:0 auto;">
+    <article class="proj-main">
+      <p class="lead reveal">Welcome to Mission Updates — an occasional dispatch about what I'm building in aerospace, mission analysis and flight dynamics. Short, technical, no noise.</p>
+
+      <h2 class="reveal"><span class="hx">01</span> Why this exists</h2>
+      <p class="reveal">I wanted one place to share the things that don't fit in a CV line: a simulation I'm running, a build that finally flew, a result from the lab. If you signed up from the site — thank you. You'll hear from me only when there's something worth sending.</p>
+
+      <h2 class="reveal"><span class="hx">02</span> What's new</h2>
+      <p class="reveal">The <a href="work-iss.html">ISS live tracker</a> is online on the site: it reads live orbital data, computes the station's sub-point and plots its position and trail over a world map in real time. It grew out of my work computing satellite positions in Python with skyfield (TLE / SGP4), rebuilt as a small, robust in-browser component.</p>
+
+      <h2 class="reveal"><span class="hx">03</span> What's next</h2>
+      <p class="reveal">I'm finishing my BSc in aerospace engineering at Politecnico di Torino and heading toward mission analysis and space-systems work. Coming up: write-ups on trajectory simulation with RocketPy, and notes from my thesis on fibre-optic structural health monitoring of composites.</p>
+
+      <div class="callout reveal">
+        <div class="lab">Stay in the loop</div>
+        <p>Forward this to anyone who'd enjoy it, and if it was passed to you, <a href="index.html#newsletter">subscribe here</a>.</p>
+      </div>
+    </article>
+
+    <nav class="proj-nav" aria-label="Issue navigation" style="margin-top:40px;">
+      <a class="pn" href="archive.html">
+        <div class="k">Archive</div>
+        <div class="t">← All issues</div>
+      </a>
+      <a class="pn next" href="index.html#newsletter">
+        <div class="k">Newsletter</div>
+        <div class="t">Subscribe →</div>
+      </a>
+    </nav>
+  </div>
+</section>
+</Base>

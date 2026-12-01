@@ -1,0 +1,16 @@
+---
+interface Props {
+  /** The home hero uses a SpaceX launch frame, which needs its own credit. */
+  launchCredit?: boolean;
+}
+const { launchCredit = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="container foot-inner">
+    <span>© <span data-year>{year}</span> Nicola Dell'Avvocato</span>
+    <span>Mission Analysis // Space &amp; Defence</span>
+    <span class="credits">{launchCredit ? 'Launch frame: SpaceX · section imagery' : 'Section imagery'}: NASA · ESA · <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">Wikimedia Commons</a></span>
+    <span><a href="archive.html" style="color:var(--accent);text-decoration:none;">Newsletter archive</a></span>
+  </div>
+</footer>

@@ -1,0 +1,47 @@
+---
+import { workPages, liveFeeds } from '../data/site';
+
+interface Props {
+  /** 'home' | 'live' | 'timeline' | 'archive' | a work page slug (e.g. 'work-fbg') */
+  active?: string;
+}
+const { active } = Astro.props;
+const isHome = active === 'home';
+// On the home page the section links are in-page anchors (used by the scroll-spy in main.js).
+const home = isHome ? '' : 'index.html';
+---
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html" aria-label="Nicola Dell'Avvocato — home"><img class="brandmark" src="images/logo.png" alt="" width="600" height="491" decoding="async"></a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <div class="nav-item has-drop">
+        <button type="button" class:list={['drop-trigger', { active: active === 'live' }]} aria-haspopup="true" aria-expanded="false">live <span class="caret" aria-hidden="true"></span></button>
+        <div class="dropdown" role="menu">
+          {liveFeeds.map((f) => <a role="menuitem" href={`live.html#${f.id}`}>{f.label}</a>)}
+          <a role="menuitem" class="drop-all" href="live.html">All feeds →</a>
+        </div>
+      </div>
+      <div class="nav-item has-drop">
+        <button type="button" class="drop-trigger" data-spy={isHome ? 'work' : undefined} aria-haspopup="true" aria-expanded="false">work <span class="caret" aria-hidden="true"></span></button>
+        <div class="dropdown" role="menu">
+          {workPages.map((p) => (
+            <a
+              role="menuitem"
+              class={active === p.slug ? 'active' : undefined}
+              aria-current={active === p.slug ? 'page' : undefined}
+              href={`${p.slug}.html`}
+            >{p.label}</a>
+          ))}
+          <a role="menuitem" class="drop-all" href={`${home}#work`}>All work →</a>
+        </div>
+      </div>
+      <a href="timeline.html" aria-current={active === 'timeline' ? 'page' : undefined}>timeline</a>
+      <a href="archive.html" aria-current={active === 'archive' ? 'page' : undefined}>archive</a>
+      <a href={`${home}#contact`} data-spy={isHome ? 'contact' : undefined}>contact</a>
+    </nav>
+    <div class="nav-right"><span class="dot"></span>OPEN TO ROLES · 2026</div>
+    <button class="nav-toggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
