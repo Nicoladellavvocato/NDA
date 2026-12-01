@@ -29,10 +29,10 @@ const home = isHome ? '' : 'index.html';
         </div>
       </div>
       <div class="nav-item has-drop">
-        <button type="button" class:list={['drop-trigger', { active: active === 'live' }]} aria-haspopup="true" aria-expanded="false">live <span class="caret" aria-hidden="true"></span></button>
+        <button type="button" class:list={['drop-trigger', { active: active === 'live' }]} aria-haspopup="true" aria-expanded="false">orbit lab <span class="caret" aria-hidden="true"></span></button>
         <div class="dropdown" role="menu">
           {liveFeeds.map((f) => <a role="menuitem" href={`live.html#${f.id}`}>{f.label}</a>)}
-          <a role="menuitem" class="drop-all" href="live.html">All feeds →</a>
+          <a role="menuitem" class="drop-all" href="live.html">Open the Orbit Lab →</a>
         </div>
       </div>
       <a href="timeline.html" aria-current={active === 'timeline' ? 'page' : undefined}>timeline</a>

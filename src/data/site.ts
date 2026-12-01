@@ -9,6 +9,7 @@ export const workPages = [
 ];
 
 export const liveFeeds = [
+  { id: 'lab', label: '3D Satellite Globe' },
   { id: 'iss', label: 'ISS Live Tracker' },
   { id: 'sat', label: 'Satellite Tracker' },
   { id: 'launch', label: 'Next Launch' },

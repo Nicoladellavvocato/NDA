@@ -14,7 +14,6 @@ interface Props {
   ogType?: 'website' | 'article';
   /** Which nav entry is highlighted — see Nav.astro */
   active?: string;
-  launchCredit?: boolean;
 }
 
 const {
@@ -24,8 +23,9 @@ const {
   ogDescription,
   ogType = 'website',
   active,
-  launchCredit = false,
 } = Astro.props;
+// BASE_URL is '/NDA' or '/NDA/' depending on config; normalise to a trailing slash.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -57,12 +57,12 @@ const {
 <slot />
 </main>
 
-<Footer launchCredit={launchCredit} />
+<Footer />
 
 <Dock />
 
 <slot name="scripts" />
-<script is:inline src="main.js" defer></script>
+<script is:inline src={base + 'main.js'} defer></script>
 <script>
   import '../scripts/motion.ts';
 </script>

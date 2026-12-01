@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { credits } from '../data/credits';
+
+const items = Object.values(credits).sort((a, b) => a.author.localeCompare(b.author));
+---
+<Base
+  title={"Image credits — Nicola Dell'Avvocato"}
+  description={"Sources and licences of the photographs, videos and textures used on this site."}
+>
+
+<section class="proj-hero" style="min-height:52svh;">
+  <div class="container">
+    <a class="breadcrumb" href="index.html">← Home</a>
+    <div class="desig">CREDITS</div>
+    <h1>Image credits</h1>
+    <p class="pmeta">Every photograph, video and texture used on this site, with its author, licence and source.</p>
+  </div>
+</section>
+
+<section class="block" style="padding-top:40px;">
+  <div class="container">
+    <p style="max-width:70ch;color:var(--t2);margin-bottom:36px;">NASA material is in the public domain and its use does not imply endorsement by NASA. Images marked CC BY / CC BY-SA are used under those licences; where an image was cropped or resized for this site, that counts as a modification. Photographs from the CASSINI case study and the thesis are the author's own.</p>
+    <ul class="credit-list">
+      {items.map((c) => (
+        <li>
+          <div class="ct">{c.title}</div>
+          <div class="cm">{c.author} · {c.licence}</div>
+          <a class="cs" href={c.source} target="_blank" rel="noopener">Source ↗</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+</Base>

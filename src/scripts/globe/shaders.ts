@@ -41,9 +41,9 @@ void main() {
 
   // Ocean specular (sun glint).
   vec3 h = normalize(uSun + v);
-  float spec = pow(max(dot(n, h), 0.0), 70.0) * water * dayMix;
-  col += vec3(1.0, 0.92, 0.80) * spec * 0.55;
-  col += vec3(0.55, 0.75, 0.95) * pow(max(dot(n, h), 0.0), 8.0) * water * dayMix * 0.035;
+  float nh = max(dot(n, h), 0.0);
+  float spec = (pow(nh, 400.0) * 0.22 + pow(nh, 36.0) * 0.035) * water * dayMix;
+  col += vec3(0.95, 0.90, 0.80) * spec;
 
   // City lights on the night side.
   vec3 lights = texture2D(uNight, vUv).rgb;
@@ -54,13 +54,13 @@ void main() {
   col += day * 0.012 * (1.0 - dayMix) + vec3(0.0005, 0.0018, 0.0035) * (1.0 - dayMix);
 
   // Twilight band at the terminator.
-  float tw = exp(-pow((ndl + 0.02) / 0.07, 2.0));
-  col += vec3(0.45, 0.20, 0.08) * tw * 0.06;
+  float tw = exp(-pow((ndl - 0.02) / 0.06, 2.0));
+  col += vec3(0.30, 0.16, 0.08) * tw * 0.018 * (1.0 - water * 0.6);
 
   // Fresnel rim (atmosphere seen through the limb), stronger on the day side.
-  float fres = pow(1.0 - max(dot(n, v), 0.0), 3.0);
-  float rimLight = smoothstep(-0.35, 0.55, ndl);
-  col += uRim * fres * (0.08 + 1.1 * rimLight);
+  float fres = pow(1.0 - max(dot(n, v), 0.0), 5.0);
+  float rimLight = smoothstep(-0.30, 0.60, ndl);
+  col = mix(col, uRim * (0.04 + 0.75 * rimLight), fres * 0.6);
 
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>
@@ -93,11 +93,11 @@ void main() {
   vec3 viewDir = normalize(-vV);
   float d = -dot(normalize(vN), viewDir);           // 0 at the shell edge, uLimb at the Earth's limb
   float x = clamp(d / uLimb, 0.0, 1.0);
-  float glow = pow(x, 3.2);
-  float sun = smoothstep(-0.45, 0.55, dot(vObjN, uSun));
-  vec3 col = mix(uRim, uRimHot, pow(x, 6.0));
-  col *= glow * (0.10 + 1.0 * sun) * 1.1;
-  gl_FragColor = vec4(col, 1.0);
+  float glow = pow(x, 4.0) * 0.85 + pow(x, 14.0) * 0.6;
+  float sun = smoothstep(-0.40, 0.60, dot(vObjN, uSun));
+  vec3 col = mix(uRim, uRimHot, pow(x, 12.0) * 0.6);
+  col *= glow * (0.05 + 0.75 * sun);
+  gl_FragColor = vec4(col, 0.0);
   #include <colorspace_fragment>
 }
 `;
@@ -134,7 +134,7 @@ void main() {
     ring = smoothstep(0.06, 0.0, abs(d - (0.25 + r * 0.7))) * (1.0 - r) * 0.9;
   }
   vec3 col = vColor * (halo + ring) + vec3(1.0, 0.97, 0.9) * core;
-  gl_FragColor = vec4(col, 1.0);
+  gl_FragColor = vec4(col, 0.0);
   #include <colorspace_fragment>
 }
 `;
@@ -146,7 +146,7 @@ void main() {
   float d = length(p) * 2.0;
   if (d > 1.0) discard;
   float a = smoothstep(1.0, 0.0, d);
-  gl_FragColor = vec4(vColor * a * a, 1.0);
+  gl_FragColor = vec4(vColor * a * a, 0.0);
   #include <colorspace_fragment>
 }
 `;

@@ -4,7 +4,7 @@
   Usage:
     powershell -File scripts/screenshot.ps1 [-Page index.html] [-Out <folder>] [-Full]
   -Full  renders the whole page in "shot mode" (?shot=1): animations off, full-screen
-         sections capped to 900px, in a 1366x16000 window, then splits it into parts.
+         sections capped to 900px, in a 1366x<Height> window (default 7000), then splits it into parts.
   Run `npm run build` first. Phone width is rendered inside a 390px iframe because
   headless Edge will not shrink its window below ~500px. WebGL uses SwiftShader.
 #>
@@ -12,6 +12,7 @@ param(
   [string]$Page = 'index.html',
   [string]$Out = (Join-Path $env:TEMP 'nda-shots'),
   [switch]$Full,
+  [int]$Height = 7000,
   [int]$Port = 4599
 )
 
@@ -40,7 +41,8 @@ try {
   if ($Full) {
     $sep = if ($url.Contains('?')) { '&' } else { '?' }
     $png = "$Out\$name-full.png"
-    Start-Process -Wait -FilePath $edge -ArgumentList ($common + '--window-size=1366,16000', "--screenshot=$png", "$url${sep}shot=1")
+    # No SwiftShader here: very tall windows render blank with it. WebGL is checked in the normal mode.
+    Start-Process -Wait -FilePath $edge -ArgumentList ('--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=7000', "--window-size=1366,$Height", "--screenshot=$png", "$url${sep}shot=1")
     python -c "
 from PIL import Image
 im=Image.open(r'$png'); w,h=im.size

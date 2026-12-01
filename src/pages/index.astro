@@ -2,15 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Chapter from '../components/cine/Chapter.astro';
 
-// Temporary media: replaced by src/data/media.ts once the licensed set is in.
+import Globe from '../components/Globe.astro';
+import { media } from '../data/media';
+
 const M = {
-  cubesat:  { src: 'images/hero-launch.jpg', alt: 'Launch vehicle on the pad at night' },
-  leonardo: { src: 'images/thesis/test-setup.jpg', alt: 'Laboratory test set-up' },
-  cassini:  { src: 'images/cassini/flood.jpg', alt: 'Satellite view of a flooded river area' },
-  fbg:      { src: 'images/thesis/specimen.jpg', alt: 'CFRP sandwich specimen with an embedded optical fibre' },
-  f450:     { src: 'images/cassini/routing.jpg', alt: 'Route planning map' },
-  lab:      { src: 'images/hero-launch.jpg', alt: '' },
+  cubesat: media.cubesat,
+  leonardo: media.leonardo,
+  cassini: media.cassini,
+  fbg: { src: 'images/thesis/specimen.jpg', alt: 'CFRP sandwich specimen with an embedded optical fibre', focal: '50% 50%' },
+  f450: media.f450,
 };
+const bg = (key: string) => `--m:url(${media[key].srcSmall ?? media[key].src})`;
 ---
 <Base
   title={"Nicola Dell'Avvocato — Aerospace Engineer · Mission Analysis"}
@@ -18,13 +20,12 @@ const M = {
   ogTitle={"Nicola Dell'Avvocato — Aerospace Engineer"}
   ogDescription={"Mission analysis & flight dynamics for space and defence."}
   active={"home"}
-  launchCredit
 >
 
 <!-- ============ HERO ============ -->
 <section class="cine-hero" id="top">
-  <div class="hero-stage" aria-hidden="true">
-    <div class="stars" id="stars"></div>
+  <div class="hero-stage">
+    <Globe variant="hero" offsetX={0.2} />
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
 
@@ -38,23 +39,16 @@ const M = {
     </div>
   </div>
 
-  <div class="hero-telemetry" aria-label="Status">
-    <div>Role<b>CubeSat Sys. Eng.</b></div>
-    <div>Base<b>45.06°N · 7.66°E</b></div>
-    <div>Clock<b id="utc">--:--:-- UTC</b></div>
-    <div>Status<b class="live">Available</b></div>
-  </div>
-
   <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
 </section>
 
 <!-- ============ NUMBERS ============ -->
 <section class="numbers" aria-label="Key figures">
   <div class="container numbers-grid">
-    <div class="num"><div class="v" data-counter="110" data-suffix="/110">110/110</div><div class="l">BSc Aerospace<br>cum laude</div></div>
-    <div class="num hl"><div class="v" data-counter="1">1</div><div class="l">University CubeSat<br>system engineer</div></div>
+    <div class="num hl"><div class="v"><span data-counter="110" data-suffix="/110">110/110</span><span class="laude">Cum laude</span></div><div class="l">BSc Aerospace Engineering<br>Politecnico di Torino</div></div>
+    <div class="num"><div class="v">CubeSat</div><div class="l">System engineer<br>PoliTo student team</div></div>
     <div class="num"><div class="v" data-counter="48" data-suffix=" h">48 h</div><div class="l">CASSINI prototype<br>as project manager</div></div>
-    <div class="num"><div class="v" data-counter="5">5</div><div class="l">FEM modes<br>vs embedded FBG tests</div></div>
+    <div class="num"><div class="v" data-counter="2027">2027</div><div class="l">Selected for<br>Challenge@PoliTO by Leonardo</div></div>
   </div>
 </section>
 
@@ -121,7 +115,7 @@ const M = {
 </section>
 
 <!-- ============ PROFILE ============ -->
-<section class="block bg-ariane" id="profile">
+<section class="block bg-media" id="profile" style={bg('deepspace')}>
   <div class="container">
     <div class="profile-grid">
       <div class="profile-prose reveal">
@@ -149,7 +143,7 @@ const M = {
 </section>
 
 <!-- ============ STACK ============ -->
-<section class="block bg-esoc2" id="stack">
+<section class="block bg-media" id="stack" style={bg('launch')}>
   <div class="container">
     <div class="block-head reveal">
       <span class="eyebrow">Technical Stack</span>
@@ -179,7 +173,7 @@ const M = {
 
 <!-- ============ ORBIT LAB TEASER ============ -->
 <section class="lab-teaser" id="orbit-lab">
-  <div class="lab-stage" aria-hidden="true"><img src={M.lab.src} alt="" loading="lazy" style="object-fit:cover"></div>
+  <div class="lab-stage" aria-hidden="true"><img src={media.orbitlab.src} srcset={`${media.orbitlab.srcSmall} 1200w, ${media.orbitlab.src} 2400w`} sizes="100vw" alt="" loading="lazy" style={`object-fit:cover;object-position:${media.orbitlab.focal ?? "50% 50%"}`}></div>
   <div class="chapter-veil" aria-hidden="true"></div>
   <div class="container">
     <div class="chapter-copy">
@@ -192,7 +186,7 @@ const M = {
 </section>
 
 <!-- ============ EDUCATION ============ -->
-<section class="block bg-vegasentinel" id="education">
+<section class="block bg-media" id="education" style={bg('education')}>
   <div class="container">
     <div class="block-head reveal">
       <span class="eyebrow">Education · Experience · Languages</span>
@@ -277,7 +271,11 @@ const M = {
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="contact bg-night" id="contact">
+<section class="contact contact-cine" id="contact">
+  <div class="chapter-media" aria-hidden="true">
+    <video muted loop playsinline preload="none" poster={media.hero.poster}><source src={media.hero.video} type="video/mp4" /></video>
+  </div>
+  <div class="chapter-veil" aria-hidden="true"></div>
   <div class="container contact-inner">
     <div class="reveal">
       <span class="eyebrow">Contact</span>

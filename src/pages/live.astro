@@ -1,25 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
+import Globe from '../components/Globe.astro';
 // NASA feeds use DEMO_KEY by default. Get a free key at https://api.nasa.gov
 // and replace DEMO_KEY in public/main.js (variable NASA_KEY) for higher rate limits.
 ---
 <Base
-  title={"Live Data — Nicola Dell'Avvocato"}
+  title={"Orbit Lab — Live satellite tracker · Nicola Dell'Avvocato"}
   description={"Live mission feeds — real-time ISS position, the next rocket launch, who's in space, near-Earth asteroids, space weather, and Earth from space. Built by Nicola Dell'Avvocato."}
-  ogTitle={"Live Data — Nicola Dell'Avvocato"}
+  ogTitle={"Orbit Lab — Nicola Dell'Avvocato"}
   ogDescription={"Real-time space and aerospace data feeds."}
   active={"live"}
 >
 <script is:inline slot="scripts" src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js" defer></script>
 
 <!-- ============ HERO ============ -->
-<section class="proj-hero ascent">
-  <div class="container">
-    <a class="breadcrumb" href="index.html">← Home</a>
-    <div class="desig">LIVE DATA</div>
-    <h1>Mission feeds.</h1>
-    <p class="pmeta">Real-time space and aerospace data — orbital position, launches, space weather and Earth observation, pulled live from public sources.</p>
+<section class="lab-hero" id="lab">
+  <div class="lab-globe"><Globe variant="lab" /></div>
+  <div class="lab-hero-shade" aria-hidden="true"></div>
+  <div class="container lab-ui">
+    <span class="kicker amber" data-decode>Live · SGP4 in your browser</span>
+    <h1 data-split="hero">Orbit Lab</h1>
+    <p class="lab-lede">Five spacecraft propagated live from public orbital elements (CelesTrak TLEs, SGP4). Drag to rotate, scroll or pinch to zoom, pick a satellite to follow it.</p>
+
+    <div class="lab-picker" role="group" aria-label="Choose a satellite">
+      <button type="button" data-focus="25544" aria-pressed="true">ISS</button>
+      <button type="button" data-focus="20580" aria-pressed="false">Hubble</button>
+      <button type="button" data-focus="40697" aria-pressed="false">Sentinel-2A</button>
+      <button type="button" data-focus="39634" aria-pressed="false">Sentinel-1A</button>
+      <button type="button" data-focus="48274" aria-pressed="false">Tiangong</button>
+    </div>
+
+    <dl class="lab-telem" aria-live="polite">
+      <div class="wide"><dt>Tracking</dt><dd id="tName">ISS (ZARYA)</dd></div>
+      <div><dt>NORAD</dt><dd id="tNorad">25544</dd></div>
+      <div><dt>Altitude</dt><dd id="tAlt">—</dd></div>
+      <div><dt>Speed</dt><dd id="tSpd">—</dd></div>
+      <div><dt>Period</dt><dd id="tPer">—</dd></div>
+      <div><dt>Inclination</dt><dd id="tInc">—</dd></div>
+      <div><dt>Sub-point</dt><dd id="tPos">—</dd></div>
+      <div class="wide"><dt>Elements</dt><dd id="tSrc">—</dd></div>
+    </dl>
   </div>
+  <a class="scroll-cue" href="#iss" aria-label="More live feeds"><i></i>More feeds</a>
 </section>
 
 <!-- ============ ISS TRACKER ============ -->
@@ -354,4 +376,30 @@ import Base from '../layouts/Base.astro';
     </div>
   </div>
 </section>
+<script>
+  type Sat = { norad: number; name: string; lat: number; lon: number; altKm: number; speedKmS: number; periodMin: number; inclinationDeg: number; tleEpoch: string | Date; source: 'live' | 'fallback' };
+  const globe = document.querySelector<HTMLElement>('.lab-globe [data-globe]');
+  const set = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const fmtLat = (v: number) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'N' : 'S'}`;
+  const fmtLon = (v: number) => `${Math.abs(v).toFixed(2)}°${v >= 0 ? 'E' : 'W'}`;
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.lab-picker [data-focus]'));
+
+  function show(s: Sat) {
+    set('tName', s.name);
+    set('tNorad', String(s.norad));
+    set('tAlt', `${s.altKm.toFixed(0)} km`);
+    set('tSpd', `${s.speedKmS.toFixed(2)} km/s`);
+    set('tPer', `${s.periodMin.toFixed(1)} min`);
+    set('tInc', `${s.inclinationDeg.toFixed(1)}°`);
+    set('tPos', `${fmtLat(s.lat)} · ${fmtLon(s.lon)}`);
+    const epoch = new Date(s.tleEpoch).toISOString().slice(0, 10);
+    set('tSrc', `${s.source === 'live' ? 'CelesTrak, live' : 'Embedded fallback'} · epoch ${epoch}`);
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.focus) === s.norad)));
+  }
+  document.addEventListener('globe:telemetry', (e) => show((e as CustomEvent<Sat>).detail));
+  document.addEventListener('globe:select', (e) => show((e as CustomEvent<Sat>).detail));
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    globe?.dispatchEvent(new CustomEvent('globe:focus', { detail: Number(b.dataset.focus) }));
+  }));
+</script>
 </Base>
