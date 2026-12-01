@@ -27,7 +27,17 @@ https://nicoladellavvocato.github.io/NDA/. Astro static site, deployed to GitHub
 - Page content must not contain `{` or `}` (Astro expressions); use `&#123;` / `&#125;` if needed.
   Scripts in pages need `is:inline`.
 
+## Redesign architecture (Dec 2026)
+- Design rules: `docs/design-brief.md` (ESA-inspired palette, Archivo + IBM Plex Mono, cinematic style, licensing).
+- Styles: `src/styles/legacy.css` (old site) → `tokens.css` (palette, re-maps legacy vars) → `cinematic.css` (chapters, hero, HUD, QA fixes). Imported in Base.astro.
+- Motion: `src/scripts/motion.ts` (GSAP ScrollTrigger + Lenis; hooks `data-split`, `data-decode`, `data-counter`, `.chapter`). `?shot=1` = QA mode without motion.
+- 3D globe: `src/components/Globe.astro` + `src/scripts/globe/` (three.js, satellite.js); textures in `public/textures/`.
+- Home scenes: `src/components/cine/Chapter.astro` (props `shift`, `tone="duotone"`, `caption`). Stock photos must carry an honest "Illustrative image" caption.
+- Media: `src/data/media.ts` + `src/data/credits.ts` (every external image credited; credits page is generated). Paths inside CSS must use `asset()` from `src/data/asset.ts`.
+- Brand: Wingspan symbol + "NDA" in the nav; exports in `public/brand/wingspan/`. Working files in `/brand` and `/media-work` are git-ignored.
+- QA: `scripts/screenshot.ps1 [-Full] [-Port n]`, `scripts/check-links.py`.
+
 ## Workflow
-- Work on a branch, never directly on `main`; do not push or merge without the owner's OK (pushing to `main`
-  publishes the site).
+- Work on the `redesign` branch, then fast-forward `main` and push only with the owner's OK: pushing to `main`
+  publishes the site via GitHub Actions (Pages source = GitHub Actions).
 - After every change run the **site-check** skill (build, link check, screenshots).
