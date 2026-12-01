@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { media } from '../data/media';
+import { asset } from '../data/asset';
 ---
 <Base
   title={"ISS Live Tracker — How it works · Nicola Dell'Avvocato"}
@@ -10,7 +12,7 @@ import Base from '../layouts/Base.astro';
 >
 
 <!-- ============ PROJECT HERO ============ -->
-<section class="proj-hero cupola">
+<section class="proj-hero bg-media" style={`--m:url(${asset(media.orbitlab.src)});--pos:${media.orbitlab.focal ?? "50% 50%"}`}>
   <div class="container">
     <a class="breadcrumb" href="live.html#iss">← Live data</a>
     <div class="desig">PRJ.02</div>

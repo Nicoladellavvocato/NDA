@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { media } from '../data/media';
+import { asset } from '../data/asset';
 ---
 <Base
   title={"F450 Quadcopter with AI Mission Interface · Nicola Dell'Avvocato"}
@@ -11,7 +13,7 @@ import Base from '../layouts/Base.astro';
 >
 
 <!-- ============ PROJECT HERO ============ -->
-<section class="proj-hero drone">
+<section class="proj-hero bg-media" style={`--m:url(${asset(media.f450.src)});--pos:${media.f450.focal ?? "50% 50%"}`}>
   <div class="container">
     <a class="breadcrumb" href="index.html#work">← All work</a>
     <div class="desig">UAV.01</div>

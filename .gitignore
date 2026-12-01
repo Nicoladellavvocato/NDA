@@ -5,5 +5,5 @@ dist/
 Thumbs.db
 
 # agent working folders (not part of the site)
-media-work/
-brand/
+/media-work/
+/brand/

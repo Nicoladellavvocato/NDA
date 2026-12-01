@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { media } from '../data/media';
+import { asset } from '../data/asset';
 ---
 <Base
   title={"cascAId — CASSINI Hackathon · Nicola Dell'Avvocato"}
@@ -11,7 +13,7 @@ import Base from '../layouts/Base.astro';
 >
 
 <!-- ============ PROJECT HERO ============ -->
-<section class="proj-hero kourou">
+<section class="proj-hero bg-media tone-duo" style={`--m:url(${asset(media.cassini.src)});--pos:${media.cassini.focal ?? "50% 50%"}`}>
   <div class="container">
     <a class="breadcrumb" href="index.html#work">← All work</a>
     <div class="desig">HCK.01</div>

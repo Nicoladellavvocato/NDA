@@ -4,6 +4,7 @@ import Chapter from '../components/cine/Chapter.astro';
 
 import Globe from '../components/Globe.astro';
 import { media } from '../data/media';
+import { asset } from '../data/asset';
 
 const M = {
   cubesat: media.cubesat,
@@ -12,7 +13,7 @@ const M = {
   fbg: { src: 'images/thesis/specimen.jpg', alt: 'CFRP sandwich specimen with an embedded optical fibre', focal: '50% 50%' },
   f450: media.f450,
 };
-const bg = (key: string) => `--m:url(${media[key].srcSmall ?? media[key].src})`;
+const bg = (key: string) => `--m:url(${asset(media[key].src)})`;
 ---
 <Base
   title={"Nicola Dell'Avvocato — Aerospace Engineer · Mission Analysis"}
@@ -65,7 +66,7 @@ const bg = (key: string) => `--m:url(${media[key].srcSmall ?? media[key].src})`;
   <Chapter id="ch-cubesat" index="01" desig="SAT.01" title="CubeSat system engineering"
     meta="CubeSat Team PoliTo · Oct 2026 – present" role="System Engineer"
     tools={['Systems engineering', 'Capella · MBSE', 'Requirements', 'Interfaces', 'Verification']}
-    media={M.cubesat} figure={{ big: 'MBSE', lab: 'system architecture' }}>
+    media={M.cubesat} shift="22%" figure={{ big: 'MBSE', lab: 'system architecture' }}>
     <p>System engineering on a university CubeSat, across a large multidisciplinary student team: system and subsystem <strong>requirements</strong>, <strong>interfaces</strong> between the spacecraft subsystems and their <strong>verification</strong>. I model the system architecture in <strong>Capella</strong>, following the MBSE approach used in industry.</p>
   </Chapter>
 
@@ -79,7 +80,7 @@ const bg = (key: string) => `--m:url(${media[key].srcSmall ?? media[key].src})`;
   <Chapter id="ch-cassini" index="03" desig="HCK.01" title="cascAId: predict the cascade"
     meta="12th CASSINI Hackathon · EU Space for Peace and Resilience · Nov 2026" role="Project Manager"
     tools={['Copernicus', 'Galileo OSNMA', 'Kinéis IoT', 'Graph neural network', 'A* routing']}
-    media={M.cassini} href="work-cassini.html" vt="t-cassini" figure={{ big: '48h', lab: 'concept to demo' }}>
+    media={M.cassini} tone="duotone" href="work-cassini.html" vt="t-cassini" figure={{ big: '48h', lab: 'concept to demo' }}>
     <p>A decision-support prototype built in 48 hours: it forecasts which essential services fail next after a disaster and routes aid around flooded roads and <strong>GNSS spoofing</strong>, on <strong>Copernicus</strong> Earth observation, <strong>Galileo OSNMA</strong> and Kinéis satellite telemetry. Modelled on the Kakhovka flood in Kherson, June 2023.</p>
   </Chapter>
 

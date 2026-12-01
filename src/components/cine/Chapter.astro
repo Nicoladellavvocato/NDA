@@ -27,13 +27,17 @@ interface Props {
   figure?: { big: string; lab: string };
   /** view-transition-name shared with the case-study page title */
   vt?: string;
+  /** Slide the media sideways (e.g. '18%') to move the subject away from the copy. Use on images with a plain dark edge. */
+  shift?: string;
+  /** 'duotone' turns a loud image into a palette-blue monochrome. */
+  tone?: 'natural' | 'duotone';
 }
 
-const { id, index, desig, title, meta, role, tools = [], media, href, cta = 'Read the case study', align = 'left', figure, vt } = Astro.props;
+const { id, index, desig, title, meta, role, tools = [], media, href, cta = 'Read the case study', align = 'left', figure, vt, shift, tone = 'natural' } = Astro.props;
 const srcset = media.srcSmall ? `${media.srcSmall} 1200w, ${media.src} 2400w` : undefined;
 ---
-<section class:list={['chapter', align]} id={id} aria-labelledby={`${id}-title`}>
-  <div class="chapter-media">
+<section class:list={['chapter', align, tone === 'duotone' && 'duotone']} id={id} aria-labelledby={`${id}-title`}>
+  <div class="chapter-media" style={shift ? `transform:translateX(${shift})` : undefined}>
     {media.video ? (
       <video muted loop playsinline preload="metadata" poster={media.poster ?? media.src} aria-hidden="true" style={media.focal ? `object-position:${media.focal}` : undefined}>
         <source src={media.video} type="video/mp4" />

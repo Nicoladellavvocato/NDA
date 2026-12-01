@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { media } from '../data/media';
+import { asset } from '../data/asset';
 // NEWSLETTER ISSUE TEMPLATE
 // To publish a new issue: duplicate this file (e.g. news-2026-07.astro),
 // change the title/date/content below, then add a matching <a class="issue">
@@ -12,7 +14,7 @@ import Base from '../layouts/Base.astro';
 >
 
 <!-- ============ HERO ============ -->
-<section class="proj-hero webb">
+<section class="proj-hero bg-media" style={`--m:url(${asset(media.contact.src)});--pos:${media.contact.focal ?? "50% 50%"}`}>
   <div class="container">
     <a class="breadcrumb" href="archive.html">← All issues</a>
     <div class="desig">MISSION UPDATES · ISSUE 01 · JUN 2026</div>

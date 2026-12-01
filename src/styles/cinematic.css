@@ -306,3 +306,24 @@ body:has(.lab-hero) .dock,body:has(.lab-hero) .totop{bottom:24px;}
   .lab-ui > *{max-width:none;}
 }
 html.shot .lab-hero{height:900px;}
+
+/* Wingspan + NDA lockup in the nav */
+.brandmark{height:30px;width:auto;}
+@media(max-width:560px){.brandmark{height:26px;}}
+
+/* Duotone: loud imagery recoloured into the palette */
+.chapter.duotone .chapter-media{background:var(--c-deep);}
+.chapter.duotone .chapter-media img,.chapter.duotone .chapter-media video{filter:grayscale(1) contrast(1.25) brightness(.85);mix-blend-mode:luminosity;opacity:.9;}
+.chapter.duotone .chapter-media::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,169,206,.28),rgba(0,50,71,.1) 60%);mix-blend-mode:screen;pointer-events:none;}
+
+/* Inner-page heroes on the licensed media set */
+.proj-hero.bg-media{background-image:linear-gradient(90deg,rgba(2,7,13,.88) 0%,rgba(2,7,13,.55) 45%,rgba(2,7,13,.15) 100%),linear-gradient(0deg,var(--c-void) 0%,rgba(2,7,13,0) 45%),var(--m);background-size:cover;background-position:center,center,var(--pos,50% 50%);}
+.proj-hero.tone-duo{background-color:var(--c-deep);background-blend-mode:normal,normal,luminosity;}
+
+/* Content sections: clean palette gradients instead of low-res legacy photos */
+section[class*=" bg-"]:not(.bg-media),section[class^="bg-"]:not(.bg-media){
+  background-image:radial-gradient(90% 60% at 85% 0%,rgba(0,50,71,.55) 0%,rgba(0,50,71,0) 60%),linear-gradient(180deg,var(--c-void) 0%,#03131f 100%)!important;
+  background-size:auto!important;}
+section[class*=" bg-"]:not(.bg-media):nth-of-type(even){
+  background-image:radial-gradient(80% 60% at 10% 100%,rgba(0,174,157,.12) 0%,rgba(0,174,157,0) 60%),linear-gradient(180deg,#03131f 0%,var(--c-void) 100%)!important;}
+section[class*=" bg-"]:not(.bg-media)::before{display:none!important;}
