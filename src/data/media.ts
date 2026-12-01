@@ -88,6 +88,23 @@ export const media: Record<string, MediaItem> = {
     creditId: 'nasa-NHQ202211160203',
     focal: '50% 55%',
   },
+  // Thesis chapter ("Light inside the laminate"). Right third is empty black: put the headline there.
+  // Source is 2048 px wide, so the 2400 file is upscaled ~17% (soft fibre tips are inherent to the photo).
+  fbg: {
+    src: 'media/fbg-2400.webp',
+    srcSmall: 'media/fbg-1200.webp',
+    alt: 'A bundle of optical fibres glowing blue in the dark, light escaping from hundreds of fibre tips.',
+    creditId: 'commons-led-glasfaser',
+    focal: '35% 50%',
+  },
+  // Alternative for the thesis chapter: sharp carbon-fibre twill on a loom (busy frame, no empty third).
+  fbgAlt: {
+    src: 'media/fbgAlt-2400.webp',
+    srcSmall: 'media/fbgAlt-1200.webp',
+    alt: 'Close-up of woven carbon-fibre twill fabric on a loom, its diagonal tows catching a band of warm light.',
+    creditId: 'commons-carbon-fibre-weave',
+    focal: '60% 50%',
+  },
   deepspace: {
     src: 'media/deepspace-2400.webp',
     srcSmall: 'media/deepspace-1200.webp',

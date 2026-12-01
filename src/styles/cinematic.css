@@ -327,3 +327,7 @@ section[class*=" bg-"]:not(.bg-media),section[class^="bg-"]:not(.bg-media){
 section[class*=" bg-"]:not(.bg-media):nth-of-type(even){
   background-image:radial-gradient(80% 60% at 10% 100%,rgba(0,174,157,.12) 0%,rgba(0,174,157,0) 60%),linear-gradient(180deg,#03131f 0%,var(--c-void) 100%)!important;}
 section[class*=" bg-"]:not(.bg-media)::before{display:none!important;}
+
+.chapter-caption{position:absolute;right:clamp(16px,4vw,56px);top:96px;z-index:1;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(167,180,194,.55);}
+.chapter.right .chapter-caption{right:auto;left:clamp(16px,4vw,56px);}
+@media(max-width:900px){.chapter-caption{top:76px;}}

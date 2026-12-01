@@ -10,15 +10,15 @@ const M = {
   cubesat: media.cubesat,
   leonardo: media.leonardo,
   cassini: media.cassini,
-  fbg: { src: 'images/thesis/specimen.jpg', alt: 'CFRP sandwich specimen with an embedded optical fibre', focal: '50% 50%' },
+  fbg: media.fbgAlt,
   f450: media.f450,
 };
 const bg = (key: string) => `--m:url(${asset(media[key].src)})`;
 ---
 <Base
-  title={"Nicola Dell'Avvocato — Aerospace Engineer · Mission Analysis"}
+  title={"Nicola Dell'Avvocato — Space Engineering · Systems Engineering"}
   description={"Nicola Dell'Avvocato — MSc Space Engineering student at Politecnico di Torino (BSc Aerospace, 110/110 cum laude), System Engineer in the PoliTo CubeSat Team, oriented towards mission analysis, space systems and aerospace defence. Open to internships and thesis projects."}
-  ogTitle={"Nicola Dell'Avvocato — Aerospace Engineer"}
+  ogTitle={"Nicola Dell'Avvocato — Space Engineering"}
   ogDescription={"Mission analysis & flight dynamics for space and defence."}
   active={"home"}
 >
@@ -57,45 +57,45 @@ const bg = (key: string) => `--m:url(${asset(media[key].src)})`;
 <div id="work">
   <nav class="chapter-rail" aria-label="Chapters">
     <a href="#ch-cubesat"><span>CubeSat</span><i></i></a>
-    <a href="#ch-leonardo"><span>Leonardo</span><i></i></a>
     <a href="#ch-cassini"><span>CASSINI</span><i></i></a>
     <a href="#ch-fbg"><span>Thesis</span><i></i></a>
     <a href="#ch-f450"><span>F450</span><i></i></a>
+    <a href="#ch-leonardo"><span>Leonardo · next</span><i></i></a>
   </nav>
 
-  <Chapter id="ch-cubesat" index="01" desig="SAT.01" title="CubeSat system engineering"
+  <Chapter id="ch-cubesat" caption="Illustrative image · CubeSats deployed from the ISS · NASA" index="01" desig="SAT.01" title="CubeSat system engineering"
     meta="CubeSat Team PoliTo · Oct 2026 – present" role="System Engineer"
     tools={['Systems engineering', 'Capella · MBSE', 'Requirements', 'Interfaces', 'Verification']}
     media={M.cubesat} shift="22%" figure={{ big: 'MBSE', lab: 'system architecture' }}>
-    <p>System engineering on a university CubeSat, across a large multidisciplinary student team: system and subsystem <strong>requirements</strong>, <strong>interfaces</strong> between the spacecraft subsystems and their <strong>verification</strong>. I model the system architecture in <strong>Capella</strong>, following the MBSE approach used in industry.</p>
+    <p>System engineering on a university CubeSat, across a large multidisciplinary student team: system and subsystem <strong>requirements</strong>, <strong>interfaces</strong> between the spacecraft subsystems and their <strong>verification</strong>. I model the system architecture in <strong>Capella</strong> (MBSE).</p>
   </Chapter>
 
-  <Chapter id="ch-leonardo" index="02" desig="CHL.01" title="Signatures, simulated and tested" align="right"
-    meta="Challenge@PoliTO by Leonardo · Feb – Jun 2027" role="Selected"
-    tools={['Numerical modelling', 'Experimental validation', 'EM & thermal signatures', 'Data analysis']}
-    media={M.leonardo} figure={{ big: '2027', lab: 'upcoming · Leonardo' }}>
-    <p>Selected for a multidisciplinary, company-led challenge on the analysis and optimisation of <strong>electromagnetic and thermal signatures</strong> in complex physical systems: development and validation of numerical models, experimental testing techniques and innovative material solutions.</p>
-  </Chapter>
 
-  <Chapter id="ch-cassini" index="03" desig="HCK.01" title="cascAId: predict the cascade"
+  <Chapter id="ch-cassini" caption="Sentinel-1 radar · Kakhovka flood, 9 June 2023 · Copernicus" index="02" desig="HCK.01" title="cascAId: predict the cascade"
     meta="12th CASSINI Hackathon · EU Space for Peace and Resilience · Nov 2026" role="Project Manager"
     tools={['Copernicus', 'Galileo OSNMA', 'Kinéis IoT', 'Graph neural network', 'A* routing']}
     media={M.cassini} tone="duotone" href="work-cassini.html" vt="t-cassini" figure={{ big: '48h', lab: 'concept to demo' }}>
     <p>A decision-support prototype built in 48 hours: it forecasts which essential services fail next after a disaster and routes aid around flooded roads and <strong>GNSS spoofing</strong>, on <strong>Copernicus</strong> Earth observation, <strong>Galileo OSNMA</strong> and Kinéis satellite telemetry. Modelled on the Kakhovka flood in Kherson, June 2023.</p>
   </Chapter>
 
-  <Chapter id="ch-fbg" index="04" desig="PRJ.01" title="Light inside the laminate" align="right"
+  <Chapter id="ch-fbg" align="right" caption="Illustrative image · carbon-fibre weave" index="03" desig="PRJ.01" title="Light inside the laminate"
     meta="BSc thesis · Politecnico di Torino · June 2026"
     tools={['FBG', 'CFRP sandwich', 'Abaqus/CAE', 'Impact hammer', 'MATLAB · FFT']}
     media={M.fbg} href="work-fbg.html" vt="t-fbg" figure={{ big: 'FBG', lab: 'embedded SHM · modal' }}>
     <p>I embedded a <strong>Fibre Bragg Grating</strong> optical fibre between the carbon plies of a CFRP sandwich sample, built an <strong>Abaqus/CAE</strong> model to predict its natural frequencies and strain mode shapes, and ran an impact-hammer campaign with an optical interrogator, processing the strain signals through FFT in MATLAB.</p>
   </Chapter>
 
-  <Chapter id="ch-f450" index="05" desig="UAV.01" title="F450: from words to waypoints"
+  <Chapter id="ch-f450" caption="Illustrative image · not the F450 build" index="04" desig="UAV.01" title="F450: from words to waypoints"
     meta="Personal project · Oct 2026 – present" role="In continuous development"
     tools={['Additive manufacturing', 'UAV', 'Avionics', 'Autonomous missions', 'AI interface']}
     media={M.f450} href="work-f450.html" vt="t-f450" figure={{ big: 'F450', lab: 'design · build · AI' }}>
     <p>Design and build of an F450-class quadcopter with additively manufactured structural parts (airframe, avionics and software), with an <strong>AI chat interface</strong> that translates natural-language input into autonomous mission configurations.</p>
+  </Chapter>
+
+  <Chapter id="ch-leonardo" align="right" caption="Illustrative image · anechoic test chamber · NASA" index="05" desig="CHL.01" title="Signatures, simulated and tested"
+    meta="Challenge@PoliTO by Leonardo · Feb – Jun 2027" role="Selected"
+    media={M.leonardo} figure={{ big: '2027', lab: 'upcoming · Leonardo' }}>
+    <p>Selected for a multidisciplinary, company-led challenge on the analysis and optimisation of <strong>electromagnetic and thermal signatures</strong> in complex physical systems: development and validation of numerical models, experimental testing techniques and innovative material solutions.</p>
   </Chapter>
 </div>
 
@@ -130,7 +130,7 @@ const bg = (key: string) => `--m:url(${asset(media[key].src)})`;
         <div class="spec-top"><span>DATASHEET</span><span>REV. C</span></div>
         <dl>
           <div><dt>Discipline</dt><dd>Space Eng. (MSc)</dd></div>
-          <div><dt>Focus</dt><dd>Mission Analysis</dd></div>
+          <div><dt>Focus</dt><dd>Space systems eng.</dd></div>
           <div><dt>Role</dt><dd>CubeSat Sys. Eng.</dd></div>
           <div><dt>Tools</dt><dd>Python · MATLAB · Capella</dd></div>
           <div><dt>Status</dt><dd>MSc · 2026–2028</dd></div>
@@ -180,7 +180,7 @@ const bg = (key: string) => `--m:url(${asset(media[key].src)})`;
     <div class="chapter-copy">
       <span class="kicker amber" data-decode>Live · Orbit Lab</span>
       <h2 class="display" data-split style="font-weight:800;text-transform:uppercase;color:#fff;font-size:clamp(2.2rem,5.6vw,5.4rem);line-height:.92;margin:20px 0 18px;">Track the sky in real time</h2>
-      <p style="color:var(--t2);max-width:52ch;">The ISS and a set of Earth-observation satellites, propagated live in your browser from public orbital elements with SGP4, plus launches, crew and space weather.</p>
+      <p style="color:var(--t2);max-width:52ch;">Five spacecraft (the ISS, Hubble, Tiangong and two Sentinels) propagated live in your browser from CelesTrak TLEs with SGP4, plus launches, crew and space weather.</p>
       <div style="margin-top:30px"><a class="cta" href="live.html">Open the Orbit Lab <span class="arr">→</span></a></div>
     </div>
   </div>

@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { media } from '../data/media';
+import { asset } from '../data/asset';
 ---
 <Base
   title={"Embedded FBG Sensors for SHM of CFRP Sandwich Structures — Thesis · Nicola Dell'Avvocato"}
@@ -11,7 +13,7 @@ import Base from '../layouts/Base.astro';
 >
 
 <!-- ============ PROJECT HERO ============ -->
-<section class="proj-hero cf">
+<section class="proj-hero bg-media" style={`--m:url(${asset(media.fbgAlt.src)});--pos:${media.fbgAlt.focal ?? "50% 50%"}`}>
   <div class="container">
     <a class="breadcrumb" href="index.html#work">← All work</a>
     <div class="desig">PRJ.01</div>

@@ -31,9 +31,11 @@ interface Props {
   shift?: string;
   /** 'duotone' turns a loud image into a palette-blue monochrome. */
   tone?: 'natural' | 'duotone';
+  /** Small honest caption for the background, e.g. 'Illustrative image · NASA'. */
+  caption?: string;
 }
 
-const { id, index, desig, title, meta, role, tools = [], media, href, cta = 'Read the case study', align = 'left', figure, vt, shift, tone = 'natural' } = Astro.props;
+const { id, index, desig, title, meta, role, tools = [], media, href, cta = 'Read the case study', align = 'left', figure, vt, shift, tone = 'natural', caption } = Astro.props;
 const srcset = media.srcSmall ? `${media.srcSmall} 1200w, ${media.src} 2400w` : undefined;
 ---
 <section class:list={['chapter', align, tone === 'duotone' && 'duotone']} id={id} aria-labelledby={`${id}-title`}>
@@ -47,6 +49,7 @@ const srcset = media.srcSmall ? `${media.srcSmall} 1200w, ${media.src} 2400w` : 
     )}
   </div>
   <div class="chapter-veil" aria-hidden="true"></div>
+  {caption && <div class="chapter-caption">{caption}</div>}
 
   <div class="container chapter-inner">
     <div class="chapter-copy">
