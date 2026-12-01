@@ -12,7 +12,7 @@ import Base from '../layouts/Base.astro';
 <!-- ============ HERO ============ -->
 <section class="proj-hero esoc">
   <div class="container">
-    <a class="breadcrumb" href="index.html#newsletter">← Subscribe</a>
+    <a class="breadcrumb" href="#newsletter">← Subscribe</a>
     <div class="desig">NEWSLETTER</div>
     <h1>Mission Updates — archive.</h1>
     <p class="pmeta">Every past dispatch: new projects, simulation write-ups and what I'm building in mission analysis.</p>
@@ -25,7 +25,7 @@ import Base from '../layouts/Base.astro';
     <div class="block-head reveal">
       <span class="eyebrow">Past issues</span>
       <h2>The dispatches so far.</h2>
-      <p>Browse previous editions below. Want them in your inbox? <a href="index.html#newsletter" class="tlink" style="display:inline-flex;">Subscribe <span class="arr">→</span></a></p>
+      <p>Browse previous editions below. Want them in your inbox? <a href="#newsletter" class="tlink" style="display:inline-flex;">Subscribe <span class="arr">→</span></a></p>
     </div>
 
     <!-- =========================================================
@@ -58,7 +58,29 @@ import Base from '../layouts/Base.astro';
     </div>
 
     <div class="reveal" style="margin-top:44px;text-align:center;">
-      <a href="index.html#newsletter" class="btn">Subscribe for the next one <span class="arr">→</span></a>
+      <a href="#newsletter" class="btn">Subscribe for the next one <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="news bg-esoc3" id="newsletter">
+  <div class="container">
+    <div class="news-card reveal">
+      <span class="corner tl"></span><span class="corner br"></span>
+      <div>
+        <span class="eyebrow">Mission Updates</span>
+        <h2>Follow the trajectory.</h2>
+        <p>An occasional dispatch — new projects, simulation write-ups and what I'm building in mission analysis. No noise.</p>
+      </div>
+      <form class="news-form" id="newsForm" action="https://formspree.io/f/xjgqbygl" method="POST" novalidate>
+        <div class="news-row">
+          <input class="news-input" type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Email address" required>
+          <button type="submit" class="btn solid">Subscribe <span class="arr">→</span></button>
+        </div>
+        <p class="news-status" id="newsStatus" role="status" aria-live="polite"></p>
+        <p class="news-note">No spam, unsubscribe anytime.</p>
+      </form>
     </div>
   </div>
 </section>

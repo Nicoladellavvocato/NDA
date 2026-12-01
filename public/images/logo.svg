@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 40" fill="none" role="img" aria-label="NDA">
+  <defs><clipPath id="nda-cap"><rect x="0" y="5" width="104" height="30"/></clipPath></defs>
+  <g clip-path="url(#nda-cap)" stroke="#fff" stroke-width="3.4" stroke-linejoin="miter">
+    <path d="M6.7 38V2l20.6 36V2"/>
+    <path d="M41.7 6.7v26.6H48c7.4 0 13.3-6 13.3-13.3S55.4 6.7 48 6.7z"/>
+    <path d="M71.5 39.5L86 0.5l14.5 39"/>
+  </g>
+  <circle cx="86" cy="26.5" r="3.3" fill="#4FA6D4"/>
+</svg>

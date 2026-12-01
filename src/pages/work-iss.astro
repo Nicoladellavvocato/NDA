@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 ---
 <Base
   title={"ISS Live Tracker — How it works · Nicola Dell'Avvocato"}
-  description={"PRJ.02 — a real-time ISS tracker built into this site: live orbital data, sub-point computation, equirectangular projection, ground trail and footprint. Grew out of satellite-position work in Python with skyfield."}
+  description={"PRJ.02 — a real-time ISS tracker built into this site: live ISS position, equirectangular projection, ground trail and footprint. Grew out of satellite-position work in Python with skyfield."}
   ogTitle={"ISS Live Tracker — How it works"}
   ogDescription={"Real-time orbital telemetry, from Python skyfield experiments to a live in-browser tracker."}
   ogType={"article"}
@@ -28,7 +28,7 @@ import Base from '../layouts/Base.astro';
     <div class="block-head reveal">
       <span class="eyebrow">Live demo</span>
       <h2>The tracker, running right here.</h2>
-      <p>This is the same component embedded on the home page — reading live orbital data and refreshing every few seconds. If it shows <em>signal lost</em>, the public data source is momentarily unreachable; it retries automatically.</p>
+      <p>The same component that runs on the Live page — reading the station's live position and refreshing every few seconds. If it shows <em>signal lost</em>, the public data source is momentarily unreachable; it retries automatically.</p>
     </div>
 
     <div class="panel reveal">
@@ -67,8 +67,8 @@ import Base from '../layouts/Base.astro';
         </div>
       </div>
       <div class="panel-foot">
-        <span>Source: live orbital data · TLE / SGP4</span>
-        <span><a href="index.html#tracker" style="color:var(--accent);text-decoration:none;">View on home →</a></span>
+        <span>Source: wheretheiss.at live position API</span>
+        <span><a href="live.html#iss" style="color:var(--accent);text-decoration:none;">View on Live page →</a></span>
       </div>
     </div>
   </div>
@@ -81,10 +81,10 @@ import Base from '../layouts/Base.astro';
       <p class="lead reveal">A real-time tracker for the International Space Station, built directly into this portfolio. It reads live orbital data, computes where the station is over the Earth, and plots its position, trail and visibility footprint on a world map — refreshing continuously.</p>
 
       <h2 class="reveal"><span class="hx">01</span> Concept</h2>
-      <p class="reveal">The tracker grew out of my work computing satellite positions in <strong>Python with skyfield</strong>, propagating orbits from <strong>TLE</strong> data using the <strong>SGP4</strong> model. Having worked out the orbital mechanics offline, I wanted a version that was live, visual and embedded somewhere people could actually see it — so I rebuilt the idea as a lightweight in-browser component for this site.</p>
+      <p class="reveal">The tracker grew out of my work computing satellite positions in <strong>Python with skyfield</strong>, propagating orbits from <strong>TLE</strong> data using the <strong>SGP4</strong> model. Having worked out the orbital mechanics offline, I wanted a version that was live, visual and embedded somewhere people could actually see it — so I rebuilt the idea as a lightweight in-browser component for this site. In the browser, the station's sub-point, altitude and speed come from a public live-position API; the in-browser orbit propagation lives in the <a href="live.html#sat" class="tlink">Satellite Tracker</a>, which propagates CelesTrak TLEs with SGP4 (satellite.js).</p>
 
       <h2 class="reveal"><span class="hx">02</span> How it works</h2>
-      <p class="reveal">On a fixed interval the tracker pulls the station's current orbital state and derives the quantities shown in the telemetry panel:</p>
+      <p class="reveal">On a fixed interval the tracker pulls the station's current state from the live API and turns it into the readout in the telemetry panel:</p>
       <ul class="reveal">
         <li><strong>Sub-point</strong> — the latitude and longitude directly beneath the ISS, i.e. where it is over the ground.</li>
         <li><strong>Altitude &amp; ground speed</strong> — how high it is and how fast its sub-point sweeps across the surface.</li>
@@ -111,8 +111,8 @@ import Base from '../layouts/Base.astro';
         <dl>
           <div><dt>Object</dt><dd>ISS (ZARYA)</dd></div>
           <div><dt>NORAD</dt><dd>25544</dd></div>
-          <div><dt>Data</dt><dd>Live orbital</dd></div>
-          <div><dt>Model</dt><dd>TLE / SGP4</dd></div>
+          <div><dt>Data</dt><dd>Live position API</dd></div>
+          <div><dt>Propagation</dt><dd>SGP4 (Sat. Tracker)</dd></div>
           <div><dt>Refresh</dt><dd>~5 s</dd></div>
           <div><dt>Render</dt><dd>SVG equirect.</dd></div>
           <div><dt>Stack</dt><dd>JavaScript</dd></div>

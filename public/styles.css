@@ -84,9 +84,9 @@ header.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background 
 header.nav.scrolled{background:rgba(0,19,28,0.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;gap:18px;}
 .brand{font-family:var(--font-display);font-weight:700;font-size:0.96rem;letter-spacing:0.14em;text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:11px;}
-.brandmark{height:34px;width:auto;flex:none;transition:opacity .25s ease;}
+.brandmark{height:26px;width:auto;flex:none;transition:opacity .25s ease;}
 .brand:hover .brandmark{opacity:.75;}
-@media(max-width:560px){.brandmark{height:28px;}}
+@media(max-width:560px){.brandmark{height:22px;}}
 .brand .x{color:var(--accent);}
 .nav-links{display:flex;gap:30px;align-items:center;}
 .nav-links a{font-family:var(--font-display);font-weight:600;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;color:#fff;opacity:0.85;transition:opacity .2s,color .2s;}
@@ -149,7 +149,7 @@ header.nav.scrolled{background:rgba(0,19,28,0.82);backdrop-filter:blur(12px);-we
   radial-gradient(90% 70% at 18% 88%,rgba(0,10,16,0.7),transparent 70%);}
 .hero-inner{position:relative;z-index:3;width:100%;padding-bottom:9vh;}
 .hero-eye{font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.22em;text-transform:uppercase;color:#fff;opacity:0.92;margin-bottom:22px;}
-.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(3rem,9.2vw,7.4rem);line-height:0.92;letter-spacing:-0.01em;text-transform:uppercase;color:#fff;text-shadow:0 2px 40px rgba(0,0,0,0.5);}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.2rem,10.5vw,7.4rem);line-height:0.92;letter-spacing:-0.01em;text-transform:uppercase;color:#fff;text-shadow:0 2px 40px rgba(0,0,0,0.5);}
 .hero h1 .ln{display:block;overflow:hidden;}
 .hero h1 .ln span{display:block;transform:translateY(104%);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards;}
 .hero h1 .ln:nth-child(2) span{animation-delay:.09s;}
@@ -775,3 +775,13 @@ body.hud-down{padding-bottom:32px;}
   .record.lead h3{font-size:1.3rem;}
   .ecard.lead{padding:24px;}
 }
+
+/* ---------- Collapsible secondary block ("Other experience") ---------- */
+details.more{margin-top:28px;border-top:1px solid var(--line);}
+details.more > summary{list-style:none;cursor:pointer;padding:18px 0;font-family:var(--font-mono);font-size:0.74rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;}
+details.more > summary::-webkit-details-marker{display:none;}
+details.more > summary::before{content:"+";display:inline-block;width:1em;transition:transform .2s;}
+details.more[open] > summary::before{content:"–";}
+details.more > summary:hover{color:#fff;}
+details.more > summary:focus-visible{outline:1px solid var(--accent);outline-offset:4px;}
+details.more > .edu{padding-bottom:8px;}
