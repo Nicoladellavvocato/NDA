@@ -25,6 +25,13 @@ for f, s in pages.items():
         if h.startswith(('http', 'mailto:', 'data:', '//', 'tel:')):
             continue
         path, _, anchor = h.partition('#')
+        path = path.split('?')[0]
+        if path.startswith('/NDA/'):
+            path = path[len('/NDA/'):]
+        elif path.startswith('/'):
+            print(f'{f}: absolute path outside base  {h}')
+            broken += 1
+            continue
         path = path or f
         if not os.path.exists(path):
             print(f'{f}: missing file  {h}')

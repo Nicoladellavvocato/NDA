@@ -1,0 +1,23 @@
+Earth textures used by the 3D globe (src/scripts/globe/)
+=========================================================
+
+earth-day-4k.jpg  (4096x2048, JPEG q88)
+  Source: "Whole world - land and oceans 12000.jpg" (24000x12000), Wikimedia Commons
+          https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg
+  Original: NASA Visible Earth, Blue Marble (NASA/Goddard Space Flight Center)
+  Licence: Public domain (NASA imagery, not subject to copyright in the US)
+  Processing: downscaled with Pillow (Lanczos).
+
+earth-night-2k.jpg  (2048x1024, JPEG q88)
+  Source: "The earth at night.jpg" (13500x6750), Wikimedia Commons
+          https://commons.wikimedia.org/wiki/File:The_earth_at_night.jpg
+  Original: NASA Earth Observatory, Black Marble 2012 (Suomi NPP VIIRS)
+          https://earthobservatory.nasa.gov/NaturalHazards/view.php?id=79765
+  Licence: Public domain (NASA imagery)
+  Processing: downscaled with Pillow (Lanczos).
+
+earth-water-2k.jpg  (2048x1024, greyscale JPEG)
+  Ocean mask used for the specular highlight, derived from earth-day-4k.jpg
+  (blue-dominance threshold + light blur). Same licence as its source: public domain.
+
+Downloaded 2026-12-01.

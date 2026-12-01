@@ -127,7 +127,7 @@ header.nav.scrolled{background:rgba(0,19,28,0.82);backdrop-filter:blur(12px);-we
 /* launch frame anchored to the bottom of the hero, sky fading into the page */
 .hero.pad{background:#02040A;}
 .hero.pad .padshot{position:absolute;left:0;right:0;bottom:0;z-index:1;height:60%;
-  background-image:url("images/hero-launch.jpg");background-size:cover;background-position:center bottom;}
+  background-image:url("/images/hero-launch.jpg");background-size:cover;background-position:center bottom;}
 .hero.pad .padshot::before{content:"";position:absolute;inset:0;
   background:
     linear-gradient(to right,rgba(2,16,26,.94) 0%,rgba(2,16,26,.74) 38%,rgba(2,16,26,.24) 66%,transparent 88%),

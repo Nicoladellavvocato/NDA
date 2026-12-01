@@ -2,6 +2,9 @@
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Dock from '../components/Dock.astro';
+import '../styles/legacy.css';
+import '../styles/tokens.css';
+import '../styles/cinematic.css';
 
 interface Props {
   title: string;
@@ -36,12 +39,11 @@ const {
 <meta property="og:type" content={ogType}>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="images/mark.svg" type="image/svg+xml">
 <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="images/favicon-180.png">
 <meta name="theme-color" content="#00131C">
-<link rel="stylesheet" href="styles.css">
 <slot name="head" />
 </head>
 <body>
@@ -61,5 +63,8 @@ const {
 
 <slot name="scripts" />
 <script is:inline src="main.js" defer></script>
+<script>
+  import '../scripts/motion.ts';
+</script>
 </body>
 </html>

@@ -1,0 +1,64 @@
+---
+/**
+ * Full-bleed cinematic scene. Animated by src/scripts/motion.ts (.chapter).
+ * Media paths are relative to the site root, without a leading slash (e.g. 'media/cubesat-2400.webp').
+ */
+export interface ChapterMedia {
+  src: string;
+  srcSmall?: string;
+  video?: string;
+  poster?: string;
+  alt: string;
+  focal?: string;
+}
+
+interface Props {
+  id: string;
+  index: string;          // "01"
+  desig: string;          // "SAT.01"
+  title: string;
+  meta: string;
+  role?: string;          // highlighted in amber inside the meta line
+  tools?: string[];
+  media: ChapterMedia;
+  href?: string;
+  cta?: string;
+  align?: 'left' | 'right';
+  figure?: { big: string; lab: string };
+  /** view-transition-name shared with the case-study page title */
+  vt?: string;
+}
+
+const { id, index, desig, title, meta, role, tools = [], media, href, cta = 'Read the case study', align = 'left', figure, vt } = Astro.props;
+const srcset = media.srcSmall ? `${media.srcSmall} 1200w, ${media.src} 2400w` : undefined;
+---
+<section class:list={['chapter', align]} id={id} aria-labelledby={`${id}-title`}>
+  <div class="chapter-media">
+    {media.video ? (
+      <video muted loop playsinline preload="metadata" poster={media.poster ?? media.src} aria-hidden="true" style={media.focal ? `object-position:${media.focal}` : undefined}>
+        <source src={media.video} type="video/mp4" />
+      </video>
+    ) : (
+      <img src={media.src} srcset={srcset} sizes="100vw" alt={media.alt} loading="lazy" decoding="async" style={media.focal ? `object-position:${media.focal}` : undefined} />
+    )}
+  </div>
+  <div class="chapter-veil" aria-hidden="true"></div>
+
+  <div class="container chapter-inner">
+    <div class="chapter-copy">
+      <div class="desig"><span class="idx">{index}</span><span>{desig}</span></div>
+      <h2 id={`${id}-title`} data-split style={vt ? `view-transition-name:${vt}` : undefined}>{title}</h2>
+      <div class="meta">{meta}{role && <> · <span class="role">{role}</span></>}</div>
+      <slot />
+      {tools.length > 0 && <div class="toolset">{tools.map((t) => <span>{t}</span>)}</div>}
+      {href && <a class="cta" href={href}>{cta} <span class="arr">→</span></a>}
+    </div>
+  </div>
+
+  {figure && (
+    <div class="scene-fig" aria-hidden="true">
+      <div class="big">{figure.big}</div>
+      <div class="lab">{figure.lab}</div>
+    </div>
+  )}
+</section>

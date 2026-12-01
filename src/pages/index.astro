@@ -1,5 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import Chapter from '../components/cine/Chapter.astro';
+
+// Temporary media: replaced by src/data/media.ts once the licensed set is in.
+const M = {
+  cubesat:  { src: 'images/hero-launch.jpg', alt: 'Launch vehicle on the pad at night' },
+  leonardo: { src: 'images/thesis/test-setup.jpg', alt: 'Laboratory test set-up' },
+  cassini:  { src: 'images/cassini/flood.jpg', alt: 'Satellite view of a flooded river area' },
+  fbg:      { src: 'images/thesis/specimen.jpg', alt: 'CFRP sandwich specimen with an embedded optical fibre' },
+  f450:     { src: 'images/cassini/routing.jpg', alt: 'Route planning map' },
+  lab:      { src: 'images/hero-launch.jpg', alt: '' },
+};
 ---
 <Base
   title={"Nicola Dell'Avvocato — Aerospace Engineer · Mission Analysis"}
@@ -11,22 +22,100 @@ import Base from '../layouts/Base.astro';
 >
 
 <!-- ============ HERO ============ -->
-<section class="hero pad">
-  <div class="stars" id="stars" aria-hidden="true"></div>
-  <div class="padshot" aria-hidden="true"></div>
-  <div class="atmo" aria-hidden="true"></div>
-  <div class="planet" aria-hidden="true"></div>
-  <div class="scrim" aria-hidden="true"></div>
-  <div class="container hero-inner">
-    <div class="hero-eye">MSc SPACE ENGINEERING — POLITECNICO DI TORINO · CUBESAT SYSTEM ENGINEER</div>
-    <h1>
-      <span class="ln"><span>Nicola</span></span>
-      <span class="ln"><span>Dell'Avvocato</span></span>
-    </h1>
-    <p class="tag">Mission analysis and flight dynamics — modelling the <em>trajectories</em> that carry payloads to space and define a mission.</p>
+<section class="cine-hero" id="top">
+  <div class="hero-stage" aria-hidden="true">
+    <div class="stars" id="stars"></div>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="container hero-copy">
+    <span class="kicker" data-decode>MSc Space Engineering · Politecnico di Torino</span>
+    <h1 data-split="hero">Nicola<br>Dell'Avvocato</h1>
+    <p class="lede">Space systems engineer in the making: <strong>CubeSat system engineering</strong>, mission analysis and flight dynamics, for space and defence.</p>
     <div class="cta-row">
-      <a href="#work" class="btn">View work <span class="arr">→</span></a>
-      <a href="cv.pdf" class="tlink" download>Download CV <span class="arr">↓</span></a>
+      <a href="#work" class="cta">Explore the work <span class="arr">→</span></a>
+      <a href="cv.pdf" class="cta ghost" download>Download CV <span class="arr">↓</span></a>
+    </div>
+  </div>
+
+  <div class="hero-telemetry" aria-label="Status">
+    <div>Role<b>CubeSat Sys. Eng.</b></div>
+    <div>Base<b>45.06°N · 7.66°E</b></div>
+    <div>Clock<b id="utc">--:--:-- UTC</b></div>
+    <div>Status<b class="live">Available</b></div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section class="numbers" aria-label="Key figures">
+  <div class="container numbers-grid">
+    <div class="num"><div class="v" data-counter="110" data-suffix="/110">110/110</div><div class="l">BSc Aerospace<br>cum laude</div></div>
+    <div class="num hl"><div class="v" data-counter="1">1</div><div class="l">University CubeSat<br>system engineer</div></div>
+    <div class="num"><div class="v" data-counter="48" data-suffix=" h">48 h</div><div class="l">CASSINI prototype<br>as project manager</div></div>
+    <div class="num"><div class="v" data-counter="5">5</div><div class="l">FEM modes<br>vs embedded FBG tests</div></div>
+  </div>
+</section>
+
+<!-- ============ WORK — chapters ============ -->
+<div id="work">
+  <nav class="chapter-rail" aria-label="Chapters">
+    <a href="#ch-cubesat"><span>CubeSat</span><i></i></a>
+    <a href="#ch-leonardo"><span>Leonardo</span><i></i></a>
+    <a href="#ch-cassini"><span>CASSINI</span><i></i></a>
+    <a href="#ch-fbg"><span>Thesis</span><i></i></a>
+    <a href="#ch-f450"><span>F450</span><i></i></a>
+  </nav>
+
+  <Chapter id="ch-cubesat" index="01" desig="SAT.01" title="CubeSat system engineering"
+    meta="CubeSat Team PoliTo · Oct 2026 – present" role="System Engineer"
+    tools={['Systems engineering', 'Capella · MBSE', 'Requirements', 'Interfaces', 'Verification']}
+    media={M.cubesat} figure={{ big: 'MBSE', lab: 'system architecture' }}>
+    <p>System engineering on a university CubeSat, across a large multidisciplinary student team: system and subsystem <strong>requirements</strong>, <strong>interfaces</strong> between the spacecraft subsystems and their <strong>verification</strong>. I model the system architecture in <strong>Capella</strong>, following the MBSE approach used in industry.</p>
+  </Chapter>
+
+  <Chapter id="ch-leonardo" index="02" desig="CHL.01" title="Signatures, simulated and tested" align="right"
+    meta="Challenge@PoliTO by Leonardo · Feb – Jun 2027" role="Selected"
+    tools={['Numerical modelling', 'Experimental validation', 'EM & thermal signatures', 'Data analysis']}
+    media={M.leonardo} figure={{ big: '2027', lab: 'upcoming · Leonardo' }}>
+    <p>Selected for a multidisciplinary, company-led challenge on the analysis and optimisation of <strong>electromagnetic and thermal signatures</strong> in complex physical systems: development and validation of numerical models, experimental testing techniques and innovative material solutions.</p>
+  </Chapter>
+
+  <Chapter id="ch-cassini" index="03" desig="HCK.01" title="cascAId: predict the cascade"
+    meta="12th CASSINI Hackathon · EU Space for Peace and Resilience · Nov 2026" role="Project Manager"
+    tools={['Copernicus', 'Galileo OSNMA', 'Kinéis IoT', 'Graph neural network', 'A* routing']}
+    media={M.cassini} href="work-cassini.html" vt="t-cassini" figure={{ big: '48h', lab: 'concept to demo' }}>
+    <p>A decision-support prototype built in 48 hours: it forecasts which essential services fail next after a disaster and routes aid around flooded roads and <strong>GNSS spoofing</strong>, on <strong>Copernicus</strong> Earth observation, <strong>Galileo OSNMA</strong> and Kinéis satellite telemetry. Modelled on the Kakhovka flood in Kherson, June 2023.</p>
+  </Chapter>
+
+  <Chapter id="ch-fbg" index="04" desig="PRJ.01" title="Light inside the laminate" align="right"
+    meta="BSc thesis · Politecnico di Torino · June 2026"
+    tools={['FBG', 'CFRP sandwich', 'Abaqus/CAE', 'Impact hammer', 'MATLAB · FFT']}
+    media={M.fbg} href="work-fbg.html" vt="t-fbg" figure={{ big: 'FBG', lab: 'embedded SHM · modal' }}>
+    <p>I embedded a <strong>Fibre Bragg Grating</strong> optical fibre between the carbon plies of a CFRP sandwich sample, built an <strong>Abaqus/CAE</strong> model to predict its natural frequencies and strain mode shapes, and ran an impact-hammer campaign with an optical interrogator, processing the strain signals through FFT in MATLAB.</p>
+  </Chapter>
+
+  <Chapter id="ch-f450" index="05" desig="UAV.01" title="F450: from words to waypoints"
+    meta="Personal project · Oct 2026 – present" role="In continuous development"
+    tools={['Additive manufacturing', 'UAV', 'Avionics', 'Autonomous missions', 'AI interface']}
+    media={M.f450} href="work-f450.html" vt="t-f450" figure={{ big: 'F450', lab: 'design · build · AI' }}>
+    <p>Design and build of an F450-class quadcopter with additively manufactured structural parts (airframe, avionics and software), with an <strong>AI chat interface</strong> that translates natural-language input into autonomous mission configurations.</p>
+  </Chapter>
+</div>
+
+<!-- ============ ALSO ============ -->
+<section class="block" id="research" style="padding-top:72px;padding-bottom:24px;">
+  <div class="container">
+    <div class="record static slim reveal" data-tags="structures">
+      <div class="desig">RES.01</div>
+      <div>
+        <h3>Dynamic Characterisation of 3D-Printed Metamaterials <span class="go">(Erasmus project)</span></h3>
+        <div class="meta">ERASMUS+ · UNIVERSIDADE DA CORUÑA · FERROL · FEB – MAY 2026</div>
+        <p>Research for aeroelastic applications: I characterised additively manufactured metamaterial specimens on a dynamic mechanical analysis (DMA) machine, measuring their damping response as a function of frequency.</p>
+        <div class="toolset"><span>DMA</span><span>Metamaterials</span><span>Additive manufacturing</span><span>Aeroelasticity</span></div>
+      </div>
+      <div class="metric"><div class="big">DMA</div><div class="lab">damping vs frequency</div></div>
     </div>
   </div>
 </section>
@@ -54,49 +143,6 @@ import Base from '../layouts/Base.astro';
           <div><dt>Availability</dt><dd>Immediate</dd></div>
           <div class="last"><dt>Languages</dt><dd>IT · EN · ES</dd></div>
         </dl>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ KEY FIGURES ============ -->
-<section class="statstrip bg-jet">
-  <div class="container">
-    <div class="stats">
-      <div class="stat reveal"><div class="sv" data-count="110" data-suffix="/110">110/110</div><div class="sl">BSc final grade, with honours</div></div>
-      <div class="stat reveal"><div class="sv" data-count="1">1</div><div class="sl">university CubeSat, as system engineer</div></div>
-      <div class="stat reveal"><div class="sv" data-count="48" data-suffix=" h">48 h</div><div class="sl">CASSINI hackathon prototype, as project manager</div></div>
-      <div class="stat reveal"><div class="sv" data-count="2028">2028</div><div class="sl">MSc Space Engineering, expected</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FOCUS ============ -->
-<section class="block bg-earthrise" id="focus">
-  <div class="container">
-    <div class="block-head reveal">
-      <span class="eyebrow">Focus Areas</span>
-      <h2>Where I'm headed.</h2>
-      <p>Mission analysis is the direction; space and defence are the destination — backed by hands-on engineering.</p>
-    </div>
-    <div class="focus-grid">
-      <div class="fcard reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 19 Q 11 2 21 9"/><circle cx="3" cy="19" r="1.5"/><circle cx="21" cy="9" r="1.5"/></svg></div>
-        <div class="num">01</div>
-        <h3>Mission Analysis &amp; Flight Dynamics</h3>
-        <p>Modelling trajectories and mission performance — liftoff, apogee, orbit — with simulation tools like RocketPy. Turning mission requirements into numbers.</p>
-      </div>
-      <div class="fcard reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9.5" ry="4.5" transform="rotate(-22 12 12)"/><circle cx="18.5" cy="8.6" r="1.7"/></svg></div>
-        <div class="num">02</div>
-        <h3>Space Systems &amp; Satellites</h3>
-        <p>Launch vehicles, satellites and the missions that carry them — from ascent to orbit. The arena I most want to work in.</p>
-      </div>
-      <div class="fcard reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 L19 19 L12 15.5 L5 19 Z"/></svg></div>
-        <div class="num">03</div>
-        <h3>Aerospace Defence</h3>
-        <p>Missiles, combat aircraft and uncrewed systems — high-performance vehicles where trajectory, performance and reliability decide the outcome. Building on it now: signature analysis with Leonardo and GNSS anti-spoofing at the CASSINI Hackathon.</p>
       </div>
     </div>
   </div>
@@ -131,92 +177,17 @@ import Base from '../layouts/Base.astro';
   </div>
 </section>
 
-<!-- ============ WORK ============ -->
-<section class="block bg-tunnel" id="work">
+<!-- ============ ORBIT LAB TEASER ============ -->
+<section class="lab-teaser" id="orbit-lab">
+  <div class="lab-stage" aria-hidden="true"><img src={M.lab.src} alt="" loading="lazy" style="object-fit:cover"></div>
+  <div class="chapter-veil" aria-hidden="true"></div>
   <div class="container">
-    <div class="block-head reveal">
-      <span class="eyebrow">Selected Work</span>
-      <h2>Projects &amp; research.</h2>
-      <p>Company-led challenges, experimental research and team projects — the work behind the profile. Open the linked cards for the full case study.</p>
+    <div class="chapter-copy">
+      <span class="kicker amber" data-decode>Live · Orbit Lab</span>
+      <h2 class="display" data-split style="font-weight:800;text-transform:uppercase;color:#fff;font-size:clamp(2.2rem,5.6vw,5.4rem);line-height:.92;margin:20px 0 18px;">Track the sky in real time</h2>
+      <p style="color:var(--t2);max-width:52ch;">The ISS and a set of Earth-observation satellites, propagated live in your browser from public orbital elements with SGP4, plus launches, crew and space weather.</p>
+      <div style="margin-top:30px"><a class="cta" href="live.html">Open the Orbit Lab <span class="arr">→</span></a></div>
     </div>
-
-    <div class="filters reveal" data-filter-bar role="group" aria-label="Filter projects by topic">
-      <button type="button" class="chip" data-tag="all" aria-pressed="true">All</button>
-      <button type="button" class="chip" data-tag="space" aria-pressed="false">Space</button>
-      <button type="button" class="chip" data-tag="uav" aria-pressed="false">UAV</button>
-      <button type="button" class="chip" data-tag="structures" aria-pressed="false">Structures</button>
-      <button type="button" class="chip" data-tag="simulation" aria-pressed="false">Simulation</button>
-      <button type="button" class="chip" data-tag="team" aria-pressed="false">Team</button>
-    </div>
-
-    <div class="record static lead reveal" data-tags="space team">
-      <div class="desig">SAT.01</div>
-      <div>
-        <h3>System Engineer — CubeSat Team PoliTo</h3>
-        <div class="meta">POLITECNICO DI TORINO · UNIVERSITY CUBESAT · OCT 2026 – PRESENT</div>
-        <p>System engineering on a university CubeSat, working across a large multidisciplinary student team: definition of system and subsystem requirements, interfaces between the spacecraft subsystems and their verification. I model the system architecture in <strong>Capella</strong>, following the MBSE approach used in industry.</p>
-        <div class="toolset"><span>Systems engineering</span><span>Capella · MBSE</span><span>Requirements</span><span>Interfaces</span><span>Verification</span></div>
-      </div>
-      <div class="metric"><div class="big">MBSE</div><div class="lab">system architecture</div></div>
-    </div>
-
-    <div class="record static lead reveal" data-tags="simulation structures">
-      <div class="desig">CHL.01</div>
-      <div>
-        <h3>Challenge@PoliTO by Leonardo — Simulation &amp; Experimental Validation</h3>
-        <div class="meta">POLITECNICO DI TORINO &amp; LEONARDO · FEB – JUN 2027 · UPCOMING · SELECTED</div>
-        <p>Analysis and optimisation of electromagnetic and thermal signatures in complex physical systems, in a multidisciplinary company-led challenge. The work combines the development and validation of numerical models, experimental testing techniques and innovative material solutions — simulation, laboratory testing and data analysis in a real-world research environment.</p>
-        <div class="toolset"><span>Numerical modelling</span><span>Experimental validation</span><span>EM &amp; thermal signatures</span><span>Data analysis</span></div>
-      </div>
-      <div class="metric"><div class="big">2027</div><div class="lab">upcoming · Leonardo</div></div>
-    </div>
-
-    <a class="record lead reveal" href="work-cassini.html" data-tags="space">
-      <div class="desig">HCK.01</div>
-      <div>
-        <h3>cascAId — Predict the Cascade, Protect the Lifeline <span class="go">→</span></h3>
-        <div class="meta">12TH CASSINI HACKATHON · EU SPACE FOR PEACE AND RESILIENCE · NOV 2026 · PROJECT MANAGER</div>
-        <p>A decision-support prototype built in 48 hours: it forecasts which essential services fail next after a disaster and routes aid around flooded roads and GNSS spoofing, on Copernicus Earth observation, Galileo OSNMA and Kinéis satellite telemetry. Modelled on the Kakhovka flood in Kherson, June 2023.</p>
-        <div class="toolset"><span>Copernicus</span><span>Galileo OSNMA</span><span>Kinéis IoT</span><span>Graph neural network</span><span>A* routing</span></div>
-      </div>
-      <div class="metric"><div class="big">48h</div><div class="lab">concept to demo</div></div>
-    </a>
-
-    <a class="record reveal" href="work-fbg.html" data-tags="structures simulation">
-      <div class="desig">PRJ.01</div>
-      <div>
-        <h3>Embedded FBG Sensors for SHM of CFRP Sandwich Structures <span class="go">→</span></h3>
-        <div class="meta">BSc THESIS · POLITECNICO DI TORINO · JUNE 2026</div>
-        <p>My BSc thesis: I embedded a Fibre Bragg Grating optical fibre directly between the carbon plies of a CFRP sandwich sample, built an Abaqus/CAE finite element model of the panel to predict its natural frequencies and strain mode shapes, and ran an impact-hammer test campaign with an optical interrogator — processing the strain signals through FFT in MATLAB.</p>
-        <div class="toolset"><span>FBG</span><span>CFRP sandwich</span><span>Abaqus/CAE</span><span>Impact hammer</span><span>MATLAB · FFT</span></div>
-      </div>
-      <div class="metric"><div class="big">FBG</div><div class="lab">embedded SHM · modal</div></div>
-    </a>
-
-    <a class="record reveal" href="work-f450.html" data-tags="uav">
-      <div class="desig">UAV.01</div>
-      <div>
-        <h3>F450 Quadcopter — Autonomous and Indoor Flight <span class="go">→</span></h3>
-        <div class="meta">PERSONAL PROJECT · OCT 2026 – PRESENT · IN PROGRESS</div>
-        <p>Design and build of an F450-class quadcopter with additively manufactured structural parts — airframe, avionics and software — with an AI chat interface that translates natural-language input into autonomous mission configurations.</p>
-        <div class="toolset"><span>Additive manufacturing</span><span>UAV</span><span>Avionics</span><span>Autonomous missions</span><span>AI interface</span></div>
-      </div>
-      <div class="metric"><div class="big">F450</div><div class="lab">design · build · AI</div></div>
-    </a>
-
-    <div class="record static slim reveal" data-tags="structures">
-      <div class="desig">RES.01</div>
-      <div>
-        <h3>Dynamic Characterisation of 3D-Printed Metamaterials <span class="go">(Erasmus project)</span></h3>
-        <div class="meta">ERASMUS+ · UNIVERSIDADE DA CORUÑA · FERROL · FEB – MAY 2026</div>
-        <p>Research for aeroelastic applications: I characterised additively manufactured metamaterial specimens on a dynamic mechanical analysis (DMA) machine, measuring their damping response as a function of frequency.</p>
-        <div class="toolset"><span>DMA</span><span>Metamaterials</span><span>Additive manufacturing</span><span>Aeroelasticity</span></div>
-      </div>
-      <div class="metric"><div class="big">DMA</div><div class="lab">damping vs frequency</div></div>
-    </div>
-
-
-    <p class="filter-empty" hidden>No project matches this filter.</p>
   </div>
 </section>
 
