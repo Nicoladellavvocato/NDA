@@ -30,7 +30,8 @@ import Globe from '../components/Globe.astro';
       <button type="button" data-focus="48274" aria-pressed="false">Tiangong</button>
     </div>
 
-    <dl class="lab-telem" aria-live="polite">
+    <p class="sr-only" id="tAnnounce" aria-live="polite"></p>
+    <dl class="lab-telem">
       <div class="wide"><dt>Tracking</dt><dd id="tName">ISS (ZARYA)</dd></div>
       <div><dt>NORAD</dt><dd id="tNorad">25544</dd></div>
       <div><dt>Altitude</dt><dd id="tAlt">—</dd></div>
@@ -291,7 +292,7 @@ import Globe from '../components/Globe.astro';
         <span class="live-ind"><span class="beacon-dot" id="apodDot"></span><span id="apodState">ACQUIRING</span></span>
       </div>
       <div class="feed-grid">
-        <div class="feed-pad"><img class="feed-img" id="apodImg" alt="Astronomy Picture of the Day"></div>
+        <div class="feed-pad"><img class="feed-img" id="apodImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Astronomy Picture of the Day"></div>
         <div class="feed-body">
           <div class="feed-note">
             <h3 id="apodTitle">—</h3>
@@ -363,7 +364,7 @@ import Globe from '../components/Globe.astro';
         <span>DSCOVR · EPIC NATURAL COLOUR</span>
         <span class="live-ind"><span class="beacon-dot" id="epicDot"></span><span id="epicState">ACQUIRING</span></span>
       </div>
-      <div class="feed-pad"><img class="feed-img" id="epicImg" alt="Earth from DSCOVR EPIC"></div>
+      <div class="feed-pad"><img class="feed-img" id="epicImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Earth from DSCOVR EPIC"></div>
       <div class="feed-note">Captured <span id="epicDate">—</span> · sunlit side of Earth</div>
       <div class="panel-foot">
         <span>Source: epic.gsfc.nasa.gov</span>
@@ -397,7 +398,11 @@ import Globe from '../components/Globe.astro';
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.focus) === s.norad)));
   }
   document.addEventListener('globe:telemetry', (e) => show((e as CustomEvent<Sat>).detail));
-  document.addEventListener('globe:select', (e) => show((e as CustomEvent<Sat>).detail));
+  document.addEventListener('globe:select', (e) => {
+    const s = (e as CustomEvent<Sat>).detail;
+    show(s);
+    set('tAnnounce', `Tracking ${s.name}, altitude ${s.altKm.toFixed(0)} kilometres`);
+  });
   buttons.forEach((b) => b.addEventListener('click', () => {
     globe?.dispatchEvent(new CustomEvent('globe:focus', { detail: Number(b.dataset.focus) }));
   }));

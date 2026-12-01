@@ -109,7 +109,7 @@ function showFallback(canvas: HTMLCanvasElement, overlay: HTMLElement): GlobeHan
   div.className = 'nda-globe__fallback';
   div.setAttribute('role', 'img');
   div.setAttribute('aria-label', 'Earth (static image: WebGL is not available)');
-  div.style.backgroundImage = `url("${texturesBase()}earth-day-4k.jpg")`;
+  div.style.backgroundImage = `url("${texturesBase()}earth-day-2k.jpg")`;
   overlay.appendChild(div);
   overlay.closest('.nda-globe')?.classList.add('is-ready', 'is-fallback');
   return { setScrollProgress() {}, focus() {}, dispose: () => div.remove() };
@@ -801,7 +801,9 @@ export function mountGlobe(canvas: HTMLCanvasElement, opts: GlobeOptions): Globe
     });
   }
 
-  const dayP = loadTex('earth-day-4k.jpg', true);
+  // 4K only where it shows: large screens with dense pixels. Phones/tablets get the 2K map (~250 KB vs ~1 MB).
+  const big = Math.max(window.innerWidth, window.innerHeight) * Math.min(window.devicePixelRatio || 1, 2) > 2200;
+  const dayP = loadTex(big ? 'earth-day-4k.jpg' : 'earth-day-2k.jpg', true);
   Promise.all([dayP, loadTex('earth-night-2k.jpg', true), loadTex('earth-water-2k.jpg', false)])
     .then(([day, night, water]) => {
       if (disposed) return;

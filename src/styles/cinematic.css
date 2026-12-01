@@ -331,3 +331,56 @@ section[class*=" bg-"]:not(.bg-media)::before{display:none!important;}
 .chapter-caption{position:absolute;right:clamp(16px,4vw,56px);top:96px;z-index:1;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(167,180,194,.55);}
 .chapter.right .chapter-caption{right:auto;left:clamp(16px,4vw,56px);}
 @media(max-width:900px){.chapter-caption{top:76px;}}
+
+/* =====================================================================
+   QA FIXES
+   ===================================================================== */
+/* keep the footer (credits link!) clear of the floating launch bar */
+body{padding-bottom:118px;}
+body.hud-down{padding-bottom:40px;}
+body:has(.lab-hero){padding-bottom:0;}
+@media(max-width:980px){body{padding-bottom:96px;}}
+@media(max-width:620px){body{padding-bottom:84px;}}
+
+/* burger menu up to tablet width (was 680px) */
+@media(max-width:1000px){
+  .nav-right{display:none;}
+  .nav-toggle{display:flex;}
+  .nav-links{position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;background:rgba(2,7,13,0.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;visibility:hidden;transition:max-height .3s ease,visibility 0s .3s;}
+  .nav-links.open{max-height:1000px;visibility:visible;transition:max-height .3s ease;}
+  .nav-links a{padding:16px 20px;width:100%;border-top:1px solid var(--line);opacity:.95;}
+  .nav-links > a::after{display:none;}
+  .nav-item.has-drop{flex-direction:column;align-items:stretch;width:100%;}
+  .drop-trigger{justify-content:space-between;padding:16px 20px;width:100%;border-top:1px solid var(--line);}
+  .drop-trigger::after{display:none;}
+  .dropdown{position:static;transform:none;opacity:1;visibility:hidden;pointer-events:auto;min-width:0;background:rgba(255,255,255,0.03);border:0;padding:0;max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .has-drop.open .dropdown{max-height:520px;visibility:visible;}
+  .dropdown a{padding:13px 20px 13px 36px;border-top:1px solid var(--line);}
+}
+@media(min-width:1001px) and (max-width:1180px){.nav-right{display:none;}}
+.nav-links a,.drop-trigger{white-space:nowrap;}
+
+/* hidden things must not take keyboard focus */
+.chapter-rail:not(.on){visibility:hidden;}
+
+/* credits page on phones */
+.credit-list li{grid-template-columns:minmax(0,1fr) auto;}
+.credit-list .ct,.credit-list .cm{overflow-wrap:anywhere;}
+
+/* scene figure clear of the dock / back-to-top */
+.chapter .scene-fig{right:clamp(16px,9vw,130px);}
+
+/* responsive section backgrounds: 1200px files on small screens */
+@media(max-width:900px){
+  .bg-media{background-image:var(--veil),var(--ms,var(--m));}
+  .proj-hero.bg-media{background-image:linear-gradient(90deg,rgba(2,7,13,.88) 0%,rgba(2,7,13,.55) 45%,rgba(2,7,13,.15) 100%),linear-gradient(0deg,var(--c-void) 0%,rgba(2,7,13,0) 45%),var(--ms,var(--m));}
+}
+
+/* anchors clear of the fixed nav */
+[id]{scroll-margin-top:80px;}
+
+/* larger tap targets */
+.foot a,.proj-hero .breadcrumb{display:inline-block;padding-block:6px;}
+
+/* visually hidden live region */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}

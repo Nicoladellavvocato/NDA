@@ -45,8 +45,13 @@ document.addEventListener('click', (e) => {
   const target = document.querySelector(decodeURIComponent(url.hash));
   if (!target) return;
   e.preventDefault();
-  lenis.scrollTo(target as HTMLElement, { offset: 0, duration: 1.4 });
+  const el = target as HTMLElement;
+  const goingUp = el.getBoundingClientRect().top < 0;
+  lenis.scrollTo(el, { offset: goingUp ? -80 : 0, duration: a.classList.contains('skip') ? 0.6 : 1.4 });
   history.pushState(null, '', url.hash);
+  // Move keyboard focus too (skip link, in-page navigation).
+  if (!el.matches('a,button,input,select,textarea,[tabindex]')) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
 });
 
 /* ------------------------------------------------------------------ */
@@ -54,7 +59,8 @@ document.addEventListener('click', (e) => {
 /* ------------------------------------------------------------------ */
 function splitChars(el: HTMLElement): HTMLElement[] {
   if (el.dataset.splitDone) return $('.split-char', el);
-  const label = el.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+  // Accessible label keeps line breaks as spaces (<br> would otherwise glue words together).
+  const label = Array.from(el.childNodes).map((n) => (n.nodeName === 'BR' ? ' ' : n.textContent ?? '')).join('').replace(/\s+/g, ' ').trim();
   const chars: HTMLElement[] = [];
 
   // Preserve explicit lines (<br> or child .ln spans) and inline accents (<span class="accent">).
@@ -216,8 +222,11 @@ function init() {
   }
 
   // Play chapter videos only while on screen.
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const lite = !!conn?.saveData || window.matchMedia('(max-width: 700px)').matches;
   $<HTMLVideoElement>('.chapter-media video, .cine-hero video').forEach((v) => {
-    if (reduced) { v.removeAttribute('autoplay'); v.pause(); return; }
+    // Phones and data-saver keep the poster: the background video is decoration.
+    if (reduced || lite) { v.removeAttribute('autoplay'); v.pause(); return; }
     ScrollTrigger.create({
       trigger: v.closest('section') ?? v, start: 'top bottom', end: 'bottom top',
       onToggle: (self) => { self.isActive ? v.play().catch(() => {}) : v.pause(); },
@@ -263,6 +272,12 @@ function init() {
 
   // Images loading late change layout: refresh trigger positions once everything is in.
   window.addEventListener('load', () => ScrollTrigger.refresh());
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  document.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => ScrollTrigger.refresh()));
+  // Back-to-top (legacy main.js) goes through Lenis when it is active.
+  document.addEventListener('click', (e) => {
+    if (lenis && (e.target as HTMLElement).closest('.totop')) { e.preventDefault(); e.stopImmediatePropagation(); lenis.scrollTo(0, { duration: 1.4 }); }
+  }, true);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

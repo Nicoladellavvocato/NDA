@@ -21,3 +21,5 @@ earth-water-2k.jpg  (2048x1024, greyscale JPEG)
   (blue-dominance threshold + light blur). Same licence as its source: public domain.
 
 Downloaded 2026-12-01.
+
+earth-day-2k.jpg  (2048x1024) — downscaled copy of earth-day-4k.jpg for small screens and the no-WebGL fallback.

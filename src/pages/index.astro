@@ -13,11 +13,11 @@ const M = {
   fbg: media.fbgAlt,
   f450: media.f450,
 };
-const bg = (key: string) => `--m:url(${asset(media[key].src)})`;
+const bg = (key: string) => `--m:url(${asset(media[key].src)});--ms:url(${asset(media[key].srcSmall ?? media[key].src)})`;
 ---
 <Base
   title={"Nicola Dell'Avvocato — Space Engineering · Systems Engineering"}
-  description={"Nicola Dell'Avvocato — MSc Space Engineering student at Politecnico di Torino (BSc Aerospace, 110/110 cum laude), System Engineer in the PoliTo CubeSat Team, oriented towards mission analysis, space systems and aerospace defence. Open to internships and thesis projects."}
+  description={"MSc Space Engineering student at Politecnico di Torino (BSc 110/110 cum laude), CubeSat system engineer. Open to internships and thesis projects in space and defence."}
   ogTitle={"Nicola Dell'Avvocato — Space Engineering"}
   ogDescription={"Mission analysis & flight dynamics for space and defence."}
   active={"home"}
@@ -145,19 +145,19 @@ const bg = (key: string) => `--m:url(${asset(media[key].src)})`;
     </div>
     <div class="stack-grid">
       <div class="stack-col reveal">
-        <h4>Programming &amp; Data</h4>
+        <h3>Programming &amp; Data</h3>
         <div class="tags"><span class="tag">MATLAB</span><span class="tag">Simulink</span><span class="tag">Python</span><span class="tag">DSP · FFT</span><span class="tag">Monte Carlo</span><span class="tag">Spectral analysis</span><span class="tag">LaTeX</span></div>
       </div>
       <div class="stack-col reveal">
-        <h4>Simulation &amp; CAD</h4>
+        <h3>Simulation &amp; CAD</h3>
         <div class="tags"><span class="tag">Abaqus/CAE</span><span class="tag">FEM / FEA</span><span class="tag">Modal analysis</span><span class="tag">SolidWorks</span><span class="tag">CAD/CAM</span><span class="tag">RocketPy</span><span class="tag">Poliastro</span><span class="tag">OpenVSP</span><span class="tag">OpenRocket</span><span class="tag">ESA DRAMA</span><span class="tag">Capella (MBSE) · CubeSat</span><span class="tag">IBM DOORS</span><span class="tag">Mission Planner</span></div>
       </div>
       <div class="stack-col reveal">
-        <h4>Experimental &amp; Laboratory</h4>
+        <h3>Experimental &amp; Laboratory</h3>
         <div class="tags"><span class="tag">CFRP lay-up</span><span class="tag">FBG sensors</span><span class="tag">Optical interrogators</span><span class="tag">Impact-hammer testing</span><span class="tag">DMA</span><span class="tag">Strain measurement</span></div>
       </div>
       <div class="stack-col reveal">
-        <h4>Engineering Domains</h4>
+        <h3>Engineering Domains</h3>
         <div class="tags"><span class="tag">Space systems</span><span class="tag">Space debris</span><span class="tag">Satellite networks &amp; constellations</span><span class="tag">CubeSats</span><span class="tag">Composite structures</span><span class="tag">SHM</span><span class="tag">Aeroelasticity</span><span class="tag">Metamaterials</span><span class="tag">Additive manufacturing</span></div>
       </div>
     </div>

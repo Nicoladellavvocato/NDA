@@ -24,7 +24,7 @@ if (-not $edge) { throw 'Microsoft Edge not found' }
 New-Item -ItemType Directory -Force $Out | Out-Null
 
 # Serve <tmp>/nda-serve/NDA -> dist
-$root = Join-Path $env:TEMP 'nda-serve'
+$root = Join-Path $env:TEMP "nda-serve-$Port"
 New-Item -ItemType Directory -Force $root | Out-Null
 $link = Join-Path $root 'NDA'
 if (Test-Path $link) { (Get-Item $link).Delete() }
