@@ -25,6 +25,38 @@ import { asset } from '../data/asset';
   </div>
 </section>
 
+<!-- ============ INTERACTIVE AIRFRAME ============ -->
+<section class="scene-sec" data-scene="quad" aria-labelledby="quad-title">
+  <div class="container scene-grid">
+    <div class="scene-stage">
+      <canvas class="quad" role="img" aria-label="3D quadcopter in X configuration flying an example mission over a ground grid"></canvas>
+      <span class="hud-tag">F450-class · X configuration · <b>2 CW · 2 CCW</b></span>
+      <span class="hud-hint">Move to tilt · drag to orbit</span>
+    </div>
+    <div class="scene-copy">
+      <span class="kicker">Interactive · from words to waypoints</span>
+      <h2 id="quad-title">Intent in, mission out</h2>
+      <p>The airframe in its <strong>X configuration</strong>: amber hubs spin one way, cyan hubs the other, so the torques cancel in hover. Pick an example and watch a sentence become a flyable plan: the waypoints, altitude and pattern the autopilot needs.</p>
+      <div class="scene-ctrl" role="group" aria-label="Example mission">
+        <button type="button" data-mission="hover" aria-pressed="false">Hover</button>
+        <button type="button" data-mission="survey" aria-pressed="true">Field survey</button>
+        <button type="button" data-mission="orbit" aria-pressed="false">Mast inspection</button>
+      </div>
+      <p class="quad-prompt" data-t="prompt">—</p>
+      <dl class="scene-readout" data-t="params"></dl>
+      <dl class="scene-readout">
+        <div><dt>Altitude</dt><dd data-t="alt">—</dd></div>
+        <div><dt>Ground speed</dt><dd data-t="gs">—</dd></div>
+        <div class="wide"><dt>Attitude</dt><dd class="amb" data-t="att">—</dd></div>
+      </dl>
+      <p class="scene-note">Illustration: a procedural model of an F450-class frame and three example missions, to show the idea of turning intent into parameters. It is not the build itself nor the project's actual interface or output.</p>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/scenes/quad';
+</script>
+
 <!-- ============ PROJECT BODY ============ -->
 <section class="proj-body bg-carbon">
   <div class="container proj-grid">

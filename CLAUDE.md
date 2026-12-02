@@ -11,8 +11,11 @@ https://nicoladellavvocato.github.io/NDA/. Astro static site, deployed to GitHub
 - **Never invent facts** (roles, results, dates, tools, awards). Ask the owner. Known facts: System Engineer in
   the CubeSat Team PoliTo, using Capella (MBSE); Project Manager at the 12th CASSINI Hackathon; available
   immediately; F450 is in continuous development.
-- Technical claims must match the code: the ISS tracker reads a live-position API (wheretheiss.at); only the
-  Satellite Tracker propagates TLEs with SGP4 (satellite.js).
+- Technical claims must match the code: the Orbit Lab (`live.html`) ground-track studio propagates TLEs with SGP4
+  (satellite.js; CelesTrak → tle.ivanstanojevic.me mirror → bundled fallback TLEs) and cross-checks the ISS against
+  the live-position API wheretheiss.at. The Sentinel explorer queries Microsoft Planetary Computer (STAC + tiler)
+  and computes indices / SAR products client-side on 8-bit renderings (exploration, not calibrated science).
+  The 3D scenes on project pages (FBG plate, F450, CASCAID graph) are labelled illustrations: keep that wording.
 - No WhatsApp or Instagram links.
 - Keep site and CV consistent; the CV source is `../../CV/CV.tex`, the published PDF is `public/cv.pdf`.
 
@@ -35,6 +38,11 @@ https://nicoladellavvocato.github.io/NDA/. Astro static site, deployed to GitHub
 - Home scenes: `src/components/cine/Chapter.astro` (props `shift`, `tone="duotone"`, `caption`). Stock photos must carry an honest "Illustrative image" caption.
 - Media: `src/data/media.ts` + `src/data/credits.ts` (every external image credited; credits page is generated). Paths inside CSS must use `asset()` from `src/data/asset.ts`.
 - Brand: Wingspan symbol + "NDA" in the nav; exports in `public/brand/wingspan/`. Working files in `/brand` and `/media-work` are git-ignored.
+- Orbit Lab: `src/pages/live.astro` + `src/styles/lab.css` + modules in `src/scripts/lab/` (`common.ts` helpers,
+  `hero.ts`, `groundtrack.ts`, `sentinel.ts`, `atmosphere.ts` = CAMS via Open-Meteo, `mission.ts` = LL2, SWPC,
+  NeoWs, EPIC, APOD). EOX s2cloudless basemap is CC BY-NC-SA (credited in credits.ts).
+- Interaction layer: `src/scripts/fx.ts` + `src/styles/fx.css` (tilt, magnetic buttons, hero starfield, timeline
+  trajectory). Project-page 3D scenes: `src/scripts/scenes/` (`plate.ts`, `quad.ts`, `cascade.ts`), mounted on `[data-scene]`.
 - QA: `scripts/screenshot.ps1 [-Full] [-Port n]`, `scripts/check-links.py`.
 
 ## Workflow

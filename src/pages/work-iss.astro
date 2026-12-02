@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { media } from '../data/media';
 import { asset } from '../data/asset';
+import Globe from '../components/Globe.astro';
 ---
 <Base
   title={"ISS Live Tracker — How it works · Nicola Dell'Avvocato"}
@@ -12,9 +13,10 @@ import { asset } from '../data/asset';
 >
 
 <!-- ============ PROJECT HERO ============ -->
-<section class="proj-hero bg-media" style={`--m:url(${asset(media.orbitlab.src)});--ms:url(${asset(media.orbitlab.srcSmall ?? media.orbitlab.src)});--pos:${media.orbitlab.focal ?? "50% 50%"}`}>
+<section class="proj-hero has-globe" data-no-field>
+  <div class="hero-globe"><Globe variant="hero" offsetX={0.22} /></div>
   <div class="container">
-    <a class="breadcrumb" href="live.html#iss">← Live data</a>
+    <a class="breadcrumb" href="live.html#studio">← Live data</a>
     <div class="desig">PRJ.02</div>
     <h1>ISS Live Tracker</h1>
     <p class="pmeta">Built into this site · Live ISS position · From Python to the browser</p>
@@ -30,7 +32,7 @@ import { asset } from '../data/asset';
     <div class="block-head reveal">
       <span class="eyebrow">Live demo</span>
       <h2>The tracker, running right here.</h2>
-      <p>The same component that runs on the Live page — reading the station's live position and refreshing every few seconds. If it shows <em>signal lost</em>, the public data source is momentarily unreachable; it retries automatically.</p>
+      <p>The original tracker, kept here as it was built: it reads the station's live position and refreshes every few seconds. On the <a href="live.html#studio" class="tlink" style="display:inline-flex;">Orbit Lab</a> it has grown into a ground-track studio that propagates ten spacecraft with SGP4 and checks its ISS prediction against this same live feed. If it shows <em>signal lost</em>, the public data source is momentarily unreachable; it retries automatically.</p>
     </div>
 
     <div class="panel reveal">
@@ -70,7 +72,7 @@ import { asset } from '../data/asset';
       </div>
       <div class="panel-foot">
         <span>Source: wheretheiss.at live position API</span>
-        <span><a href="live.html#iss" style="color:var(--accent);text-decoration:none;">View on Live page →</a></span>
+        <span><a href="live.html#studio" style="color:var(--accent);text-decoration:none;">Open the Orbit Lab →</a></span>
       </div>
     </div>
   </div>
@@ -83,7 +85,7 @@ import { asset } from '../data/asset';
       <p class="lead reveal">A real-time tracker for the International Space Station, built directly into this portfolio. It reads live orbital data, computes where the station is over the Earth, and plots its position, trail and visibility footprint on a world map — refreshing continuously.</p>
 
       <h2 class="reveal"><span class="hx">01</span> Concept</h2>
-      <p class="reveal">The tracker grew out of my work computing satellite positions in <strong>Python with skyfield</strong>, propagating orbits from <strong>TLE</strong> data using the <strong>SGP4</strong> model. Having worked out the orbital mechanics offline, I wanted a version that was live, visual and embedded somewhere people could actually see it — so I rebuilt the idea as a lightweight in-browser component for this site. In the browser, the station's sub-point, altitude and speed come from a public live-position API; the in-browser orbit propagation lives in the <a href="live.html#sat" class="tlink">Satellite Tracker</a>, which propagates CelesTrak TLEs with SGP4 (satellite.js).</p>
+      <p class="reveal">The tracker grew out of my work computing satellite positions in <strong>Python with skyfield</strong>, propagating orbits from <strong>TLE</strong> data using the <strong>SGP4</strong> model. Having worked out the orbital mechanics offline, I wanted a version that was live, visual and embedded somewhere people could actually see it — so I rebuilt the idea as a lightweight in-browser component for this site. In the browser, the station's sub-point, altitude and speed come from a public live-position API; the in-browser orbit propagation lives in the <a href="live.html#studio" class="tlink">ground-track studio</a> of the Orbit Lab, which propagates CelesTrak TLEs with SGP4 (satellite.js).</p>
 
       <h2 class="reveal"><span class="hx">02</span> How it works</h2>
       <p class="reveal">On a fixed interval the tracker pulls the station's current state from the live API and turns it into the readout in the telemetry panel:</p>

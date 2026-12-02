@@ -32,10 +32,35 @@ const NAMES: Record<number, string> = {
   40697: 'Sentinel-2A',
   39634: 'Sentinel-1A',
   48274: 'Tiangong',
+  42063: 'Sentinel-2B',
+  60989: 'Sentinel-2C',
+  62261: 'Sentinel-1C',
+  49260: 'Landsat 9',
+  25994: 'Terra',
 };
 
-// Embedded fallback TLEs (CelesTrak, epoch 2026-12-01). Used only if the live fetch fails.
+// Embedded fallback TLEs (CelesTrak / mirror, epoch 2026-12-01). Used only if every live fetch fails.
 const FALLBACK: Record<number, [string, string]> = {
+  62261: [
+    '1 62261U 24235A   26336.26975593  .00000226  00000+0  57584-4 0  9991',
+    '2 62261  98.1820 341.1766 0001258  89.8388 270.2956 14.59199037105921',
+  ],
+  60989: [
+    '1 60989U 24157A   26335.16554845  .00000056  00000+0  38106-4 0  9990',
+    '2 60989  98.5713  47.5569 0001058 110.2761 249.8536 14.30817873116866',
+  ],
+  42063: [
+    '1 42063U 17013A   26335.89985159 -.00000010  00000+0  13008-4 0  9997',
+    '2 42063  98.5696  48.2831 0001162  92.2053 267.9263 14.30816955508625',
+  ],
+  49260: [
+    '1 49260U 21088A   26335.68206118  .00000163  00000+0  46215-4 0  9992',
+    '2 49260  98.2109  43.6631 0001085  96.3118 263.8204 14.57103190275399',
+  ],
+  25994: [
+    '1 25994U 99068A   26335.94193494  .00000227  00000+0  54952-4 0  9992',
+    '2 25994  97.9241  18.6455 0003495  73.4184  49.3162 14.61207972434106',
+  ],
   25544: [
     '1 25544U 98067A   26335.07125331  .00004085  00000+0  80422-4 0  9997',
     '2 25544  51.6310 194.2028 0007427  83.0568 277.1266 15.49666438597626',
@@ -93,27 +118,57 @@ export function fallbackSat(norad: number): Sat | null {
   return { norad, name: NAMES[norad] || String(norad), rec: twoline2satrec(f[0], f[1]), source: 'fallback' };
 }
 
-/** Fetch one TLE; resolves to a live Sat, or the embedded fallback, or null. */
-export async function loadSat(norad: number, signal?: AbortSignal): Promise<Sat | null> {
+const inflight = new Map<number, Promise<Sat | null>>();
+
+/** Fetch one TLE; resolves to a live Sat, or the embedded fallback, or null. Concurrent calls share one request. */
+export function loadSat(norad: number, signal?: AbortSignal): Promise<Sat | null> {
+  let p = inflight.get(norad);
+  if (!p) {
+    p = fetchSat(norad, signal).finally(() => setTimeout(() => inflight.delete(norad), 1000));
+    inflight.set(norad, p);
+  }
+  // each caller gets its own object (callers may rename it)
+  return p.then((s) => (s ? { ...s } : s));
+}
+
+async function fetchSat(norad: number, signal?: AbortSignal): Promise<Sat | null> {
   const cached = readCache(norad);
   if (cached) {
     return { norad, name: NAMES[norad] || cached.name || String(norad), rec: twoline2satrec(cached.l1, cached.l2), source: 'live' };
   }
+  // Primary: CelesTrak. Secondary: a public TLE mirror (same GP data) if CelesTrak is slow or blocked.
+  const sources: Array<() => Promise<{ name: string; l1: string; l2: string } | null>> = [
+    async () => parseTle(await (await timedFetch(`https://celestrak.org/NORAD/elements/gp.php?CATNR=${norad}&FORMAT=TLE`, 7000, signal)).text()),
+    async () => {
+      const d = await (await timedFetch(`https://tle.ivanstanojevic.me/api/tle/${norad}`, 6000, signal)).json();
+      return d && d.line1 && d.line2 ? { name: d.name || '', l1: d.line1, l2: d.line2 } : null;
+    },
+  ];
+  for (const get of sources) {
+    try {
+      const t = await get();
+      if (!t) continue;
+      const rec = twoline2satrec(t.l1, t.l2);
+      if (rec.error) continue;
+      writeCache(norad, t.name, t.l1, t.l2);
+      return { norad, name: NAMES[norad] || titleCase(t.name) || String(norad), rec, source: 'live' };
+    } catch {
+      /* try the next source */
+    }
+  }
+  return fallbackSat(norad);
+}
+
+async function timedFetch(url: string, ms: number, signal?: AbortSignal): Promise<Response> {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), ms);
+  signal?.addEventListener('abort', () => ctl.abort());
   try {
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 8000);
-    signal?.addEventListener('abort', () => ctl.abort());
-    const res = await fetch(`https://celestrak.org/NORAD/elements/gp.php?CATNR=${norad}&FORMAT=TLE`, { signal: ctl.signal });
-    clearTimeout(timer);
+    const res = await fetch(url, { signal: ctl.signal });
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const t = parseTle(await res.text());
-    if (!t) throw new Error('bad TLE');
-    const rec = twoline2satrec(t.l1, t.l2);
-    if (rec.error) throw new Error('satrec error');
-    writeCache(norad, t.name, t.l1, t.l2);
-    return { norad, name: NAMES[norad] || titleCase(t.name) || String(norad), rec, source: 'live' };
-  } catch {
-    return fallbackSat(norad);
+    return res;
+  } finally {
+    clearTimeout(timer);
   }
 }
 

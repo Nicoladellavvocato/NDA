@@ -5,6 +5,7 @@ import Dock from '../components/Dock.astro';
 import '../styles/legacy.css';
 import '../styles/tokens.css';
 import '../styles/cinematic.css';
+import '../styles/fx.css';
 
 interface Props {
   title: string;
@@ -75,6 +76,7 @@ const ogImage = new URL(base + 'og-image.jpg', Astro.site).href;
 <script is:inline src={base + 'main.js'} defer></script>
 <script>
   import '../scripts/motion.ts';
+  import '../scripts/fx.ts';
 </script>
 </body>
 </html>

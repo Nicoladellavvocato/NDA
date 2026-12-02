@@ -10,15 +10,15 @@ export const workPages = [
 
 export const liveFeeds = [
   { id: 'lab', label: '3D Satellite Globe' },
-  { id: 'iss', label: 'ISS Live Tracker' },
-  { id: 'sat', label: 'Satellite Tracker' },
+  { id: 'studio', label: 'Ground Track & Passes' },
+  { id: 'sentinel', label: 'Sentinel-1/2 Explorer' },
+  { id: 'copernicus', label: 'Air Quality Forecast' },
   { id: 'launch', label: 'Next Launch' },
+  { id: 'weather', label: 'Space Weather' },
   { id: 'crew', label: "Who's in Space" },
   { id: 'asteroids', label: 'Near-Earth Asteroids' },
-  { id: 'weather', label: 'Space Weather' },
+  { id: 'epic', label: 'Earth from L1' },
   { id: 'apod', label: 'Picture of the Day' },
-  { id: 'epic', label: 'Earth from Space' },
-  { id: 'copernicus', label: 'Air Quality Map' },
 ];
 
 export const contacts = {

@@ -102,4 +102,10 @@ export const credits: Record<string, Credit> = {
     licence: 'Public domain (NASA)',
     source: 'https://commons.wikimedia.org/wiki/File:The_earth_at_night.jpg',
   },
+  'eox-s2cloudless-2024': {
+    title: 'Sentinel-2 cloudless 2024 (basemap of the Orbit Lab Sentinel explorer)',
+    author: 'EOX IT Services GmbH (contains modified Copernicus Sentinel data 2024)',
+    licence: 'CC BY-NC-SA 4.0',
+    source: 'https://s2maps.eu',
+  },
 };

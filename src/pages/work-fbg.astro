@@ -37,6 +37,43 @@ import { asset } from '../data/asset';
   </div>
 </section>
 
+<!-- ============ INTERACTIVE MODE SHAPES ============ -->
+<section class="scene-sec" data-scene="plate" aria-labelledby="plate-title">
+  <div class="container scene-grid">
+    <div class="scene-stage">
+      <canvas class="plate" role="img" aria-label="3D cantilever CFRP plate vibrating in the selected mode, coloured by longitudinal strain, with the embedded fibre and its two Bragg gratings"></canvas>
+      <span class="hud-tag">Cantilever · 500 × 100 mm · <b>2121 nodes</b></span>
+      <span class="hud-hint">Drag to orbit</span>
+    </div>
+    <div class="scene-copy">
+      <span class="kicker">Interactive · modal model</span>
+      <h2 id="plate-title">The five modes, in 3D</h2>
+      <p>The panel as I modelled it: clamped at the root, free at the tip, meshed on the same 5&nbsp;mm grid. Pick a mode to see its shape at the frequency my <strong>Abaqus</strong> model predicted, or strike it to see how an impact excites all of them at once. Colour is the longitudinal strain <strong>&epsilon;<sub>11</sub></strong>; the amber line is the fibre with its two gratings.</p>
+      <div class="scene-ctrl" role="group" aria-label="Mode">
+        <button type="button" data-mode="0" aria-pressed="true">1 · Bend</button>
+        <button type="button" data-mode="1" aria-pressed="false">2 · Twist</button>
+        <button type="button" data-mode="2" aria-pressed="false">3 · Bend</button>
+        <button type="button" data-mode="3" aria-pressed="false">4 · Twist</button>
+        <button type="button" data-mode="4" aria-pressed="false">5 · Bend</button>
+      </div>
+      <div class="scene-ctrl amber"><button type="button" data-impact aria-pressed="false">⚡ Impact-hammer strike</button></div>
+      <dl class="scene-readout">
+        <div class="wide"><dt>Showing</dt><dd class="amb" data-t="mode">—</dd></div>
+        <div><dt>Frequency</dt><dd data-t="freq">—</dd></div>
+        <div><dt>Playback</dt><dd data-t="slow">—</dd></div>
+        <div><dt>FBG 1 · 93 mm · ε₁₁</dt><dd data-t="g1">—</dd></div>
+        <div><dt>FBG 2 · 319 mm · ε₁₁</dt><dd data-t="g2">—</dd></div>
+      </dl>
+      <canvas class="scene-scope" aria-hidden="true"></canvas>
+      <label class="scene-range">Amplitude <input type="range" min="0.1" max="1" step="0.05" value="0.5"></label>
+      <p class="scene-note">Illustration: analytical clamped–free beam and torsion shapes, played at the FEM natural frequencies (slowed down) with relative strain units. It is not the Abaqus output itself, which is shown in the figures below. Note how the twisting modes leave the mid-line, where the fibre runs, almost unstrained.</p>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/scenes/plate';
+</script>
+
 <!-- ============ PROJECT BODY ============ -->
 <section class="proj-body bg-weave">
   <div class="container proj-grid">

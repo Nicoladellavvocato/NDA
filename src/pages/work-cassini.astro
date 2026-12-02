@@ -37,6 +37,39 @@ import { asset } from '../data/asset';
   </div>
 </section>
 
+<!-- ============ INTERACTIVE CASCADE ============ -->
+<section class="scene-sec" data-scene="cascade" aria-labelledby="cascade-title">
+  <div class="container scene-grid">
+    <div class="scene-stage cascade-stage">
+      <canvas class="cascade" role="img" aria-label="Network of power, water, telecom and health assets; failed assets turn red as the cascade spreads over six hours"></canvas>
+      <span class="hud-tag">Dependency graph · <b data-t="t">T+0:00</b></span>
+      <span class="hud-hint">Click a node to fail it</span>
+    </div>
+    <div class="scene-copy">
+      <span class="kicker">Interactive · the idea behind cascAId</span>
+      <h2 id="cascade-title">Watch the cascade</h2>
+      <p>One flooded substation is enough. Pumps without backup stop at once, the treatment plant and the masts hold only as long as their batteries, and the clinics follow. Press play, scrub the six hours, or click any node to add a failure and see <strong>what breaks next, and when</strong>.</p>
+      <div class="scene-ctrl amber">
+        <button type="button" data-play aria-pressed="false">Play 6 h</button>
+        <button type="button" data-reset>Reset</button>
+      </div>
+      <label class="scene-range">T+ <input type="range" min="0" max="6" step="0.05" value="0" aria-label="Hours after the first failure"> 6 h</label>
+      <dl class="scene-readout cascade-stats">
+        <div><dt>Assets down</dt><dd class="amb" data-t="down">—</dd></div>
+        <div><dt>Power up</dt><dd data-t="power">—</dd></div>
+        <div><dt>Water up</dt><dd data-t="water">—</dd></div>
+        <div><dt>Telecom up</dt><dd data-t="telecom">—</dd></div>
+        <div class="wide"><dt>Health up</dt><dd data-t="health">—</dd></div>
+      </dl>
+      <ol class="cascade-log" data-t="log" aria-label="Failure timeline"></ol>
+      <p class="scene-note">Illustration: a hand-built toy network with fixed backup times, to show the logic of a dependency cascade. It is not the 37-asset graph or the graph neural network used in the hackathon prototype.</p>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/scenes/cascade';
+</script>
+
 <!-- ============ PROJECT BODY ============ -->
 <section class="proj-body bg-qarman">
   <div class="container proj-grid">
